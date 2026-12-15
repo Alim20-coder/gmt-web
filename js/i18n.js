@@ -1,4 +1,4 @@
-/* === Bilingual Dictionary (AR / EN) === */
+// js/i18n.js — GMT Web Bilingual Dictionary (AR / EN)
 window.GMT_I18N = {
   ar: {
     'skip': 'انتقل إلى المحتوى الرئيسي',
@@ -25,7 +25,7 @@ window.GMT_I18N = {
     'footer.addr': 'الجيزة - برج 38 الإداري',
     'footer.copy': 'جميع الحقوق محفوظة لشركة GMT Web',
 
-    /* Home - Hero */
+    /* Home - Hero & Dashboard UI */
     'home.titleTag': 'GMT Web | تصميم مواقع وأنظمة برمجية في الجيزة، مصر',
     'hero.titleHtml': 'مواقع وأنظمة <span class="accent-underline">بتشتغل</span> لصالح شغلك',
     'hero.lead': 'في GMT Web نصمّم ونبرمج مواقع الشركات، المتاجر الإلكترونية، وتطبيقات الأعمال والأنظمة الإدارية المخصصة التي ترتّب دورة عملك اليومية، وتمنح عملاءك تجربة واضحة وسريعة تحوّل الزائر إلى عميل فعلي بثقة واستقرار طويل المدى. ونبدأ دائماً بفهم نشاطك وجمهورك، ثم نختار الشكل والتقنية الأنسب لك، ونبقى بجانبك بعد الإطلاق لنتأكد أن موقعك يعمل ويحقق هدفه.',
@@ -34,6 +34,18 @@ window.GMT_I18N = {
     'hero.t1': 'فهم كامل لطبيعة نشاطك',
     'hero.t2': 'ملكية كاملة للكود والصلاحيات',
     'hero.t3': 'دعم فني مستمر بعد التسليم',
+    'hero.ui.growth': 'مؤشر نمو الطلبات',
+    'hero.ui.perf': 'كفاءة الأداء',
+
+    /* Infinite Glass Marquee */
+    'mq.1': 'تصميم مواقع الشركات الكبرى',
+    'mq.2': 'متاجر إلكترونية سريعة التحويل',
+    'mq.3': 'أنظمة ERP و CRM مخصصة',
+    'mq.4': 'تطبيقات ويب وموبايل أصلية',
+    'mq.5': 'تهيئة تقنية متقدمة لمحركات البحث',
+    'mq.6': 'ملكية كاملة للكود والنطاق ١٠٠٪',
+    'mq.7': 'استضافة سحابية وحماية استباقية',
+    'mq.8': 'واجهات ثنائية اللغة RTL / LTR',
 
     /* Home - Services */
     'srv.kicker': 'ماذا نقدم',
@@ -53,7 +65,7 @@ window.GMT_I18N = {
     'srv.c6.d': 'مراقبة استباقية، نسخ احتياطي دوري، وتحديثات أمنية مستمرة تحفظ استقرار موقعك وأنظمتك وتمنع التوقف المفاجئ طوال العام.',
     'srv.more': 'استعرض النماذج',
 
-    /* Home - Sectors (New Background Image Section) */
+    /* Home - Sectors */
     'sec.kicker': 'القطاعات التي نخدمها',
     'sec.title': 'حلول مصممة على مقاس طبيعة نشاطك التجاري',
     'sec.desc': 'لكل قطاع دورة بيع وتواصل مختلفة؛ لذلك نبني كل موقع أو نظام بما يخدم طريقة اتخاذ القرار لدى عميلك الفعلي ويزيل العقبات أمام فريقك. ولذلك تختلف صفحة مطعم عن متجر ملابس، ويختلف نظام حجوزات عن موقع شركة، حتى لو بدت الفكرة متشابهة من الخارج.',
@@ -130,7 +142,7 @@ window.GMT_I18N = {
     'mkt.g3': 'تحسين الظهور والوصول المستمر',
     'mkt.g4': 'تقارير متابعة واضحة للنتائج',
 
-    /* Home - Quality & Security Standards (New Section) */
+    /* Home - Quality & Security Standards */
     'std.kicker': 'معايير الجودة والأداء',
     'std.title': 'كيف نضمن سرعة الموقع وأمان بياناتك من اليوم الأول',
     'std.desc': 'كل سطر برمجي نكتبه يخضع لمعايير صارمة في السرعة، التهيئة لمحركات البحث، والأمان، لأن الموقع البطيء أو غير المنظم يفقد الزوار قبل أن يقرأوا خدماتك. ونختبر الصفحات على أجهزة ومتصفحات مختلفة قبل التسليم، ونضبط الصور والخطوط والملفات حتى يفتح موقعك بسرعة حتى مع ضعف الاتصال.',
@@ -341,7 +353,7 @@ window.GMT_I18N = {
     'contact.prep.c3.t': 'الربط مع أدوات حالية',
     'contact.prep.c3.d': 'أخبرنا إن كان لديك نظام محاسبة أو شحن أو بوابة دفع ترغب في ربطها بالمشروع.',
 
-    /* Home: hero chips + new sections */
+    /* Home: Hero Chips + New Sections */
     'hero.chip1': 'تم استلام الطلب',
     'hero.chip2': 'ظهور أفضل في البحث',
     'hero.chip3': 'تقرير اليوم جاهز',
@@ -368,7 +380,8 @@ window.GMT_I18N = {
     'path.p3.t': 'لدي موقع لكنه لا يجلب عملاء',
     'path.p3.d': 'تحسين السرعة والبنية التقنية لظهور أفضل في البحث.',
     'path.p3.c': 'حسّن موقعك',
-    /* New sections */
+
+    /* NX Editorial Sections */
     'nx.ix.st.1.l': 'خدمات رقمية',
     'nx.ix.st.1.d': 'مواقع، متاجر، أنظمة، تطبيقات، استضافة وحملات إعلانية.',
     'nx.ix.st.2.l': 'مبادئ عمل ثابتة',
@@ -502,7 +515,6 @@ window.GMT_I18N = {
     'nx.ct.ga.k': 'جهز نفسك',
     'nx.ct.ga.t': 'ثلاث حاجات تسهل الاجتماع',
     'nx.ct.ga.d': 'معلومات بسيطة توفر علينا وعليك وقت.',
-    /* CTA upgrade */
     'nx.cta.l1': 'رد سريع على واتساب',
     'nx.cta.l2': 'تصور مبدئي مكتوب',
     'nx.cta.l3': 'عرض سعر واضح ومفصل',
@@ -596,7 +608,7 @@ window.GMT_I18N = {
     'footer.addr': 'Giza - Administrative Tower 38',
     'footer.copy': 'All rights reserved to GMT Web',
 
-    /* Home - Hero */
+    /* Home - Hero & Dashboard UI */
     'home.titleTag': 'GMT Web | Web Development & Digital Systems in Giza, Egypt',
     'hero.titleHtml': 'Websites & Systems That <span class="accent-underline">Work</span> for Your Business',
     'hero.lead': 'At GMT Web, we design and engineer corporate websites, e-commerce platforms, and custom business management systems that organize your daily workflow and turn visitors into loyal clients with long-term clarity and reliability. We always begin by understanding your business and audience, then choose the right design and technology, and stay by your side after launch to make sure your site works and meets its goal.',
@@ -605,6 +617,18 @@ window.GMT_I18N = {
     'hero.t1': 'Deep Understanding of Your Business',
     'hero.t2': 'Full Ownership of Code & Accounts',
     'hero.t3': 'Continuous Post-Launch Support',
+    'hero.ui.growth': 'Order Growth Index',
+    'hero.ui.perf': 'Core Performance',
+
+    /* Infinite Glass Marquee */
+    'mq.1': 'Enterprise Corporate Websites',
+    'mq.2': 'High-Conversion E-Commerce',
+    'mq.3': 'Custom ERP & CRM Systems',
+    'mq.4': 'Web & Mobile Applications',
+    'mq.5': 'Technical SEO Architecture',
+    'mq.6': '100% Code & Domain Ownership',
+    'mq.7': 'Cloud Hosting & Proactive Security',
+    'mq.8': 'Native Bilingual RTL / LTR UX',
 
     /* Home - Services */
     'srv.kicker': 'What We Offer',
@@ -912,7 +936,7 @@ window.GMT_I18N = {
     'contact.prep.c3.t': 'Existing Tools & Integrations',
     'contact.prep.c3.d': 'Mention any accounting software, shipping carrier, or payment gateway you plan to connect.',
 
-    /* Home: hero chips + new sections */
+    /* Home: Hero Chips + New Sections */
     'hero.chip1': 'Order received',
     'hero.chip2': 'Better search visibility',
     'hero.chip3': 'Today’s report is ready',
@@ -939,7 +963,8 @@ window.GMT_I18N = {
     'path.p3.t': 'I have a site that brings no customers',
     'path.p3.d': 'Speed and technical fixes for better search visibility.',
     'path.p3.c': 'Improve your site',
-    /* New sections */
+
+    /* NX Editorial Sections */
     'nx.ix.st.1.l': 'Digital services',
     'nx.ix.st.1.d': 'Websites, stores, systems, apps, hosting and ad campaigns.',
     'nx.ix.st.2.l': 'Fixed working principles',

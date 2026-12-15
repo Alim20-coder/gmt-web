@@ -16,11 +16,19 @@
   <meta property="og:url" content="https://www.gmtweb.online/">
   <meta property="og:site_name" content="GMT Web">
 
+  <!-- Brand Icon & Share Image -->
+  <link rel="icon" type="image/png" href="assets/logo-circle.png">
+  <link rel="apple-touch-icon" href="assets/logo-circle.png">
+  <meta name="theme-color" content="#040914">
+  <meta property="og:image" content="https://www.gmtweb.online/assets/logo-circle.png">
+  <meta property="og:image:alt" content="شعار GMT Web">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.gmtweb.online/assets/logo-circle.png">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Tajawal:wght@800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Tajawal:wght@800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Tajawal:wght@700;800&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
 
@@ -30,6 +38,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "GMT Web",
+    "image": "https://www.gmtweb.online/assets/logo-circle.png",
     "url": "https://www.gmtweb.online",
     "telephone": "+201211101346",
     "address": {
@@ -37,31 +46,25 @@
       "streetAddress": "برج 38 الإداري",
       "addressLocality": "الجيزة",
       "addressCountry": "EG"
-    }
+    },
+    "sameAs": [
+      "https://wa.me/201149364431"
+    ]
   }
   </script>
-  <!-- Brand icon and share image -->
-  <link rel="icon" type="image/png" href="assets/logo-circle.png">
-  <link rel="apple-touch-icon" href="assets/logo-circle.png">
-  <meta name="theme-color" content="#070D22">
-  <meta property="og:image" content="https://www.gmtweb.online/assets/logo-circle.png">
-  <meta property="og:image:alt" content="شعار GMT Web">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.gmtweb.online/assets/logo-circle.png">
 </head>
 <body data-page-title="home.titleTag">
   <a class="skip-link" href="#main-content" data-i18n="skip">انتقل إلى المحتوى الرئيسي</a>
 
-  <!-- Header -->
+  <!-- Floating Glass Capsule Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo-card" aria-label="GMT Web">
-        <img src="assets/logo.jpg" alt="GMT Web" width="44" height="40">
-        <span class="brand-name bidi-plain">GMT <span class="brand-name-accent">Web</span></span>
+      <a href="index.html"  aria-label="GMT Web">
+        <img src="assets/logo-circle.png" alt="GMT Web" width="80" height="40">
       </a>
 
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a>
+        <a href="index.html" class="active" aria-current="page" data-i18n="nav.home">الرئيسية</a>
         <a href="about.html" data-i18n="nav.about">من نحن</a>
         <a href="work.html" data-i18n="nav.work">الأعمال</a>
         <a href="vision.html" data-i18n="nav.vision">رؤيتنا</a>
@@ -84,26 +87,25 @@
   <!-- Mobile Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
     <div class="mobile-drawer-head">
-      <a href="index.html" class="logo-card">
-        <img src="assets/logo.jpg" alt="GMT Web" width="40" height="36">
-        <span class="brand-name bidi-plain">GMT <span class="brand-name-accent">Web</span></span>
+      <a href="index.html"  >
+        <img src="assets/logo-circle.png" alt="GMT Web" width="110" height="36">
       </a>
       <div style="display:flex; gap:10px; align-items:center;">
-        <button class="lang-toggle" type="button"><span class="lang-label">EN</span></button>
+        <button class="lang-toggle" type="button" aria-label="التبديل إلى اللغة الإنجليزية"><span class="lang-label">EN</span></button>
         <button class="menu-toggle drawer-close" type="button" aria-label="Close" style="display:inline-flex;">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
     </div>
     <nav class="mobile-drawer-nav">
-      <a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a>
+      <a href="index.html" class="active" aria-current="page" data-i18n="nav.home">الرئيسية</a>
       <a href="about.html" data-i18n="nav.about">من نحن</a>
       <a href="work.html" data-i18n="nav.work">الأعمال</a>
       <a href="vision.html" data-i18n="nav.vision">رؤيتنا</a>
       <a href="contact.html" data-i18n="nav.contact">تواصل معنا</a>
     </nav>
     <div class="drawer-foot">
-      <a href="contact.html" class="btn btn-orange" style="width:100%;" data-i18n="nav.cta">اطلب عرض سعر</a>
+      <a href="contact.html" class="btn btn-primary" style="width:100%;" data-i18n="nav.cta">اطلب عرض سعر</a>
       <div class="drawer-meta">
         <a href="tel:01211101346" class="bidi-plain">01211101346</a>
         <span>·</span>
@@ -113,9 +115,13 @@
   </div>
 
   <main id="main-content">
-    <!-- Hero -->
+    <!-- Hero with Aurora Mesh & 3D Interactive Command Dashboard -->
     <section class="hero hero-bg-img bg-img-hero">
-      <div class="hx-bg" aria-hidden="true"><i class="hx-grid"></i><i class="hx-orb o1"></i><i class="hx-orb o2"></i></div>
+      <div class="hx-bg" aria-hidden="true">
+        <i class="hx-grid"></i>
+        <i class="hx-orb o1"></i>
+        <i class="hx-orb o2"></i>
+      </div>
       <div class="container hero-grid">
         <div class="reveal">
           <h1 class="hero-title" data-i18n-html="hero.titleHtml">
@@ -133,62 +139,167 @@
           </div>
         </div>
 
-        <div class="hx-stage"><div class="browser-mockup reveal" aria-hidden="true">
-          <div class="browser-bar">
-            <div class="browser-dots">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="browser-url bidi-plain">gmtweb.online</div>
-          </div>
-          <div class="browser-body">
-            <div class="ui-row-top">
-              <div class="ui-panel">
-                <div class="ui-line short"></div>
-                <div class="ui-line mid"></div>
-                <div class="ui-line thin"></div>
-                <div class="ui-line mid"></div>
+        <div class="hx-stage">
+          <div class="browser-mockup reveal" aria-hidden="true">
+            <div class="browser-bar">
+              <div class="browser-dots">
+                <span></span><span></span><span></span>
               </div>
-              <div class="ui-panel">
-                <div class="ui-line short"></div>
-                <div class="ui-bars">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span class="active-bar"></span>
-                  <span></span>
+              <div class="browser-url bidi-plain">gmtweb.online</div>
+              <span class="browser-live bidi-plain">LIVE</span>
+            </div>
+            <div class="browser-body">
+              <div class="ui-row-top">
+                <!-- Glowing Growth Sparkline Panel -->
+                <div class="ui-panel">
+                  <div class="ui-panel-head">
+                    <span class="ui-panel-lbl" data-i18n="hero.ui.growth">مؤشر نمو الطلبات</span>
+                    <span class="ui-panel-badge bidi-plain">+148%</span>
+                  </div>
+                  <svg class="ui-spark-svg" viewBox="0 0 220 76" fill="none">
+                    <defs>
+                      <linearGradient id="hxSparkFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                      </linearGradient>
+                      <linearGradient id="hxSparkLine" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#0EA5E9"/>
+                        <stop offset="60%" stop-color="#38BDF8"/>
+                        <stop offset="100%" stop-color="#E0F2FE"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M 4 62 C 38 58, 52 38, 84 42 C 116 46, 134 18, 168 22 C 188 24, 202 10, 214 8 L 214 74 L 4 74 Z" fill="url(#hxSparkFill)"/>
+                    <path class="ui-spark-path" d="M 4 62 C 38 58, 52 38, 84 42 C 116 46, 134 18, 168 22 C 188 24, 202 10, 214 8" stroke="url(#hxSparkLine)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="214" cy="8" r="7" fill="rgba(125, 211, 252, 0.28)"/>
+                    <circle cx="214" cy="8" r="3.5" fill="#E0F2FE"/>
+                  </svg>
+                  <div class="ui-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span class="active-bar"></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+
+                <!-- Circular Performance Gauge Panel -->
+                <div class="ui-panel">
+                  <div class="ui-panel-head">
+                    <span class="ui-panel-lbl" data-i18n="hero.ui.perf">كفاءة الأداء</span>
+                  </div>
+                  <div class="ui-ring-wrap">
+                    <svg class="ui-ring-svg" viewBox="0 0 80 80">
+                      <defs>
+                        <linearGradient id="hxRingGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#E0F2FE"/>
+                          <stop offset="50%" stop-color="#7DD3FC"/>
+                          <stop offset="100%" stop-color="#0EA5E9"/>
+                        </linearGradient>
+                      </defs>
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(125, 211, 252, 0.14)" stroke-width="6"/>
+                      <circle class="ui-ring-prog" cx="40" cy="40" r="32" fill="none" stroke="url(#hxRingGrad)" stroke-width="6" stroke-linecap="round"/>
+                      <text x="40" y="45" text-anchor="middle" fill="#F0F6FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15">99%</text>
+                    </svg>
+                    <div class="ui-ring-pills">
+                      <span class="bidi-plain">SEO</span>
+                      <span class="bidi-plain">SSL</span>
+                      <span class="bidi-plain">RTL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ui-cards-row">
+                <div class="ui-mini-card">
+                  <div class="ui-mini-top">
+                    <div class="ui-mini-dot"></div>
+                    <span class="ui-mini-val bidi-plain">0.8s</span>
+                  </div>
+                  <div class="ui-line mid"></div>
+                  <div class="ui-line thin"></div>
+                </div>
+                <div class="ui-mini-card">
+                  <div class="ui-mini-top">
+                    <div class="ui-mini-dot" style="background:var(--sky-ice);"></div>
+                    <span class="ui-mini-val bidi-plain">ERP</span>
+                  </div>
+                  <div class="ui-line mid"></div>
+                  <div class="ui-line thin"></div>
+                </div>
+                <div class="ui-mini-card">
+                  <div class="ui-mini-top">
+                    <div class="ui-mini-dot"></div>
+                    <span class="ui-mini-val bidi-plain">24/7</span>
+                  </div>
+                  <div class="ui-line mid"></div>
+                  <div class="ui-line thin"></div>
                 </div>
               </div>
             </div>
-            <div class="ui-cards-row">
-              <div class="ui-mini-card">
-                <div class="ui-mini-dot"></div>
-                <div class="ui-line mid"></div>
-                <div class="ui-line thin"></div>
-              </div>
-              <div class="ui-mini-card">
-                <div class="ui-mini-dot" style="background:var(--orange);"></div>
-                <div class="ui-line mid"></div>
-                <div class="ui-line thin"></div>
-              </div>
-              <div class="ui-mini-card">
-                <div class="ui-mini-dot"></div>
-                <div class="ui-line mid"></div>
-                <div class="ui-line thin"></div>
-              </div>
-            </div>
           </div>
-        </div>
-        <span class="hx-chip c1" aria-hidden="true" data-i18n="hero.chip1">تم استلام الطلب</span>
-        <span class="hx-chip c2" aria-hidden="true" data-i18n="hero.chip2">ظهور أفضل في البحث</span>
-        <span class="hx-chip c3" aria-hidden="true" data-i18n="hero.chip3">تقرير اليوم جاهز</span>
+          <span class="hx-chip c1" aria-hidden="true" data-i18n="hero.chip1">تم استلام الطلب</span>
+          <span class="hx-chip c2" aria-hidden="true" data-i18n="hero.chip2">ظهور أفضل في البحث</span>
+          <span class="hx-chip c3" aria-hidden="true" data-i18n="hero.chip3">تقرير اليوم جاهز</span>
         </div>
       </div>
     </section>
 
-    <!-- Services Strip -->
-    
-    <section class="section nx-stats"><div class="container"><div class="nx-stats-grid"><div class="nx-stat reveal"><span class="nx-num" data-to="6">6</span><h3 data-i18n="nx.ix.st.1.l">خدمات رقمية</h3><p data-i18n="nx.ix.st.1.d">مواقع، متاجر، أنظمة، تطبيقات، استضافة وحملات إعلانية.</p></div><div class="nx-stat reveal"><span class="nx-num" data-to="4">4</span><h3 data-i18n="nx.ix.st.2.l">مبادئ عمل ثابتة</h3><p data-i18n="nx.ix.st.2.d">توثيق واضح وشفافية والتزام بالموعد ودعم بعد التسليم.</p></div><div class="nx-stat reveal"><span class="nx-num" data-to="2">2</span><h3 data-i18n="nx.ix.st.3.l">لغتان بالاتجاه الصحيح</h3><p data-i18n="nx.ix.st.3.d">موقعك بالعربية والإنجليزية بدون أي خلل في الاتجاه.</p></div><div class="nx-stat reveal"><span class="nx-num" data-to="1">1</span><h3 data-i18n="nx.ix.st.4.l">فريق واحد من الفكرة للتشغيل</h3><p data-i18n="nx.ix.st.4.d">نفس الوجوه تسمعك وتبني وتتابع معاك لحد النتيجة.</p></div></div></div></section>
+    <!-- Edge-Faded Infinite Glass Capabilities Marquee -->
+    <div class="hx-marquee" aria-label="GMT Web Core Capabilities">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <span class="marquee-pill"><i></i><span data-i18n="mq.1">تصميم مواقع الشركات الكبرى</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.2">متاجر إلكترونية سريعة التحويل</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.3">أنظمة ERP و CRM مخصصة</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.4">تطبيقات ويب وموبايل أصلية</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.5">تهيئة تقنية متقدمة لمحركات البحث</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.6">ملكية كاملة للكود والنطاق ١٠٠٪</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.7">استضافة سحابية وحماية استباقية</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.8">واجهات ثنائية اللغة RTL / LTR</span></span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span class="marquee-pill"><i></i><span data-i18n="mq.1">تصميم مواقع الشركات الكبرى</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.2">متاجر إلكترونية سريعة التحويل</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.3">أنظمة ERP و CRM مخصصة</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.4">تطبيقات ويب وموبايل أصلية</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.5">تهيئة تقنية متقدمة لمحركات البحث</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.6">ملكية كاملة للكود والنطاق ١٠٠٪</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.7">استضافة سحابية وحماية استباقية</span></span>
+          <span class="marquee-pill"><i></i><span data-i18n="mq.8">واجهات ثنائية اللغة RTL / LTR</span></span>
+        </div>
+      </div>
+    </div>
 
+    <!-- Key Numbers Strip -->
+    <section class="section nx-stats">
+      <div class="container">
+        <div class="nx-stats-grid">
+          <div class="nx-stat reveal">
+            <span class="nx-num" data-to="6">6</span>
+            <h3 data-i18n="nx.ix.st.1.l">خدمات رقمية</h3>
+            <p data-i18n="nx.ix.st.1.d">مواقع، متاجر، أنظمة، تطبيقات، استضافة وحملات إعلانية.</p>
+          </div>
+          <div class="nx-stat reveal">
+            <span class="nx-num" data-to="4">4</span>
+            <h3 data-i18n="nx.ix.st.2.l">مبادئ عمل ثابتة</h3>
+            <p data-i18n="nx.ix.st.2.d">توثيق واضح وشفافية والتزام بالموعد ودعم بعد التسليم.</p>
+          </div>
+          <div class="nx-stat reveal">
+            <span class="nx-num" data-to="2">2</span>
+            <h3 data-i18n="nx.ix.st.3.l">لغتان بالاتجاه الصحيح</h3>
+            <p data-i18n="nx.ix.st.3.d">موقعك بالعربية والإنجليزية بدون أي خلل في الاتجاه.</p>
+          </div>
+          <div class="nx-stat reveal">
+            <span class="nx-num" data-to="1">1</span>
+            <h3 data-i18n="nx.ix.st.4.l">فريق واحد من الفكرة للتشغيل</h3>
+            <p data-i18n="nx.ix.st.4.d">نفس الوجوه تسمعك وتبني وتتابع معاك لحد النتيجة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Asymmetric Bento Grid -->
     <section class="section bg-surface" id="services">
       <div class="container">
         <div class="section-head reveal">
@@ -351,7 +462,7 @@
       </div>
     </section>
 
-    <!-- Why GMT Web -->
+    <!-- Why GMT Web Bento Grid -->
     <section class="section bg-white">
       <div class="container">
         <div class="section-head reveal">
@@ -555,7 +666,7 @@
             <div class="card-thumb">
               <img src="css/p%20(8).jpg" alt="سرعة استجابة عالية وتصفح فوري" loading="lazy">
             </div>
-            <h3 data-i18n="std.c1.t">سرعة استجابة عالية وتصفح فوري</h3>
+            <h3 data-i18n="std.c1.t" style="margin-block-start:20px;">سرعة استجابة عالية وتصفح فوري</h3>
             <p data-i18n="std.c1.d">نعتمد كوداً خفيفاً بدون مكتبات ثقيلة غير ضرورية، مع تحسين الصور والخطوط لضمان فتح الصفحات بسرعة على شبكات الهاتف.</p>
           </article>
 
@@ -563,7 +674,7 @@
             <div class="card-thumb">
               <img src="css/p%20(19).jpg" alt="تهيئة تقنية صحيحة لمحركات البحث" loading="lazy">
             </div>
-            <h3 data-i18n="std.c2.t">تهيئة تقنية صحيحة لمحركات البحث</h3>
+            <h3 data-i18n="std.c2.t" style="margin-block-start:20px;">تهيئة تقنية صحيحة لمحركات البحث</h3>
             <p data-i18n="std.c2.d">نلتزم بالوسوم الدلالية، العناوين المتسلسلة، البيانات المنظمة، وخرائط الموقع حتى تفهم محركات البحث صفحاتك بوضوح.</p>
           </article>
 
@@ -571,14 +682,14 @@
             <div class="card-thumb">
               <img src="css/p%20(12).jpg" alt="توافق ثنائي اللغة بدون أخطاء اتجاه" loading="lazy">
             </div>
-            <h3 data-i18n="std.c3.t">توافق ثنائي اللغة بدون أخطاء اتجاه</h3>
+            <h3 data-i18n="std.c3.t" style="margin-block-start:20px;">توافق ثنائي اللغة بدون أخطاء اتجاه</h3>
             <p data-i18n="std.c3.d">ندعم العربية RTL والإنجليزية LTR بخصائص CSS منطقية تحفظ تناسق الجداول والنماذج والأزرار في الاتجاهين.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Portfolio Samples -->
+    <!-- Portfolio Samples (Framed in Dark-Titanium Device Bezels) -->
     <section class="section bg-surface">
       <div class="container">
         <div class="section-head reveal">
@@ -661,7 +772,7 @@
       </div>
     </section>
 
-    <!-- Start from your situation -->
+    <!-- Start From Your Situation -->
     <section class="section bg-navy">
       <div class="container">
         <div class="section-head reveal">
@@ -747,11 +858,11 @@
 
         <div class="faq-list">
           <div class="faq-item reveal">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p1">
               <span data-i18n="faq.q1">كم تستغرق مدة تنفيذ الموقع أو النظام؟</span>
               <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-p1">
               <div class="faq-panel-inner">
                 <p data-i18n="faq.a1">تعتمد المدة على حجم المشروع وعدد الصفحات أو الخصائص المطلوبة. بعد جلسة التحليل الأولى نضع جدولاً زمنياً واضحاً بمواعيد تسليم كل مرحلة قبل بدء التنفيذ.</p>
               </div>
@@ -759,11 +870,11 @@
           </div>
 
           <div class="faq-item reveal">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p2">
               <span data-i18n="faq.q2">كيف تتم طريقة الدفع والتعاقد؟</span>
               <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-p2">
               <div class="faq-panel-inner">
                 <p data-i18n="faq.a2">يتم تقسيم الدفعات على مراحل العمل المتفق عليها في العقد، بدءاً من دفعة التعاقد، مروراً بمرحلة اعتماد التصميم، وصولاً إلى دفعة التسليم النهائي وتشغيل المشروع.</p>
               </div>
@@ -771,11 +882,11 @@
           </div>
 
           <div class="faq-item reveal">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p3">
               <span data-i18n="faq.q3">من يملك الكود وحسابات الاستضافة والنطاق؟</span>
               <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-p3">
               <div class="faq-panel-inner">
                 <p data-i18n="faq.a3">العميل يملك المشروع بالكامل. يتم تسجيل النطاق والاستضافة باسم شركتك، ونسلمك جميع بيانات الدخول والملفات المصدرية الكاملة عند الإطلاق.</p>
               </div>
@@ -783,11 +894,11 @@
           </div>
 
           <div class="faq-item reveal">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p4">
               <span data-i18n="faq.q4">هل يوجد دعم فني بعد تسليم المشروع؟</span>
               <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-p4">
               <div class="faq-panel-inner">
                 <p data-i18n="faq.a4">نعم، نوفر فترة ضمان ودعم فني بعد الإطلاق لمعالجة أي ملاحظات تقنية، بالإضافة إلى خطط صيانة شهرية اختيارية للتحديثات المستمرة والنسخ الاحتياطي.</p>
               </div>
@@ -795,11 +906,11 @@
           </div>
 
           <div class="faq-item reveal">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p5">
               <span data-i18n="faq.q5">هل الموقع يظهر في نتائج بحث جوجل؟</span>
               <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-p5">
               <div class="faq-panel-inner">
                 <p data-i18n="faq.a5">نبني كل موقع ببنية تقنية سليمة، سرعة تحميل عالية، ووسوم تعريفية منظمة وخريطة موقع تساعد محركات البحث على أرشفة صفحاتك وفهم محتواها بشكل صحيح.</p>
               </div>
@@ -807,11 +918,11 @@
           </div>
 
           <div class="faq-item reveal">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p6">
               <span data-i18n="faq.q6">هل يمكن تعديل الموقع أو إضافة خصائص بعد التسليم؟</span>
               <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-p6">
               <div class="faq-panel-inner">
                 <p data-i18n="faq.a6">بالتأكيد. نعتمد كوداً نظيفاً ولوحة تحكم واضحة تتيح لك تعديل النصوص والصور بسهولة، كما يمكننا لاحقاً إضافة أقسام أو ربط أنظمة جديدة مع توسع نشاطك.</p>
               </div>
@@ -821,39 +932,91 @@
       </div>
     </section>
 
-    <!-- CTA Banner (Background Image) -->
-    
+    <!-- Editorial Split Section: Restaurants & Cafes -->
     <section class="section nx-sec">
       <div class="container nx-split">
-        <figure class="nx-frame reveal"><img src="css/p%20(14).jpg" alt="موقع مطعم بقائمة طعام وطلب مباشر" data-i18n-alt="nx.ix.sp.cap" loading="lazy"><figcaption class="nx-cap" data-i18n="nx.ix.sp.cap">موقع مطعم بقائمة طعام وطلب مباشر</figcaption></figure>
-        <div class="nx-text reveal"><span class="kicker" data-i18n="nx.ix.sp.k">مطاعم وكافيهات</span><h2 data-i18n="nx.ix.sp.t">قائمة طعام تبيع قبل ما الزبون يوصل</h2><p data-i18n="nx.ix.sp.p">بنصمم صفحة تعرض أطباقك بصور واضحة وأسعار محدثة وزر طلب مباشر على واتساب، فيتحول التصفح إلى طلب فعلي.</p><ul class="nx-list"><li data-i18n="nx.ix.sp.l1">قائمة طعام تعدلها بنفسك بدون مبرمج</li><li data-i18n="nx.ix.sp.l2">حجز طاولات وطلبات توصيل منظمة</li><li data-i18n="nx.ix.sp.l3">تحميل سريع على أي موبايل</li></ul><a class="btn btn-primary" href="contact.html" data-i18n="nav.cta">اطلب عرض سعر</a></div>
+        <figure class="nx-frame reveal">
+          <img src="css/p%20(14).jpg" alt="موقع مطعم بقائمة طعام وطلب مباشر" data-i18n-alt="nx.ix.sp.cap" loading="lazy">
+          <figcaption class="nx-cap" data-i18n="nx.ix.sp.cap">موقع مطعم بقائمة طعام وطلب مباشر</figcaption>
+        </figure>
+        <div class="nx-text reveal">
+          <span class="kicker" data-i18n="nx.ix.sp.k">مطاعم وكافيهات</span>
+          <h2 data-i18n="nx.ix.sp.t">قائمة طعام تبيع قبل ما الزبون يوصل</h2>
+          <p data-i18n="nx.ix.sp.p">بنصمم صفحة تعرض أطباقك بصور واضحة وأسعار محدثة وزر طلب مباشر على واتساب، فيتحول التصفح إلى طلب فعلي.</p>
+          <ul class="nx-list">
+            <li data-i18n="nx.ix.sp.l1">قائمة طعام تعدلها بنفسك بدون مبرمج</li>
+            <li data-i18n="nx.ix.sp.l2">حجز طاولات وطلبات توصيل منظمة</li>
+            <li data-i18n="nx.ix.sp.l3">تحميل سريع على أي موبايل</li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html" data-i18n="nav.cta">اطلب عرض سعر</a>
+        </div>
       </div>
     </section>
 
+    <!-- Inside the Workshop Snapshots -->
     <section class="section nx-sec alt">
       <div class="container">
-        <div class="section-head reveal"><span class="kicker" data-i18n="nx.ix.ga.k">من داخل الورشة</span><h2 data-i18n="nx.ix.ga.t">ثلاث لقطات من طريقة شغلنا</h2><p class="section-desc" data-i18n="nx.ix.ga.d">الصور دي مش ديكور، كل واحدة فيها مرحلة حقيقية بنمر بيها معاك.</p></div>
-        <div class="nx-gallery"><article class="nx-tile reveal"><img src="css/p%20(3).jpg" alt="تصميم الواجهة" data-i18n-alt="nx.ix.ga.i1" loading="lazy"><div class="nx-tile-body"><h3 data-i18n="nx.ix.ga.i1.t">تصميم الواجهة</h3><p data-i18n="nx.ix.ga.i1.d">نرسم الشاشات ونجربها مع فريقك قبل البرمجة.</p></div></article><article class="nx-tile reveal"><img src="css/p%20(18).jpg" alt="متجر على كل الأجهزة" data-i18n-alt="nx.ix.ga.i2" loading="lazy"><div class="nx-tile-body"><h3 data-i18n="nx.ix.ga.i2.t">متجر على كل الأجهزة</h3><p data-i18n="nx.ix.ga.i2.d">منتجاتك بنفس الجودة على الموبايل والتابلت والكمبيوتر.</p></div></article><article class="nx-tile reveal"><img src="css/p%20(16).jpg" alt="تسليم يفرّح" data-i18n-alt="nx.ix.ga.i3" loading="lazy"><div class="nx-tile-body"><h3 data-i18n="nx.ix.ga.i3.t">تسليم يفرّح</h3><p data-i18n="nx.ix.ga.i3.d">نتابع معاك بعد الإطلاق لحد أول نتيجة.</p></div></article></div>
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="nx.ix.ga.k">من داخل الورشة</span>
+          <h2 data-i18n="nx.ix.ga.t">ثلاث لقطات من طريقة شغلنا</h2>
+          <p class="section-desc" data-i18n="nx.ix.ga.d">الصور دي مش ديكور، كل واحدة فيها مرحلة حقيقية بنمر بيها معاك.</p>
+        </div>
+        <div class="nx-gallery">
+          <article class="nx-tile reveal">
+            <img src="css/p%20(3).jpg" alt="تصميم الواجهة" data-i18n-alt="nx.ix.ga.i1" loading="lazy">
+            <div class="nx-tile-body">
+              <h3 data-i18n="nx.ix.ga.i1.t">تصميم الواجهة</h3>
+              <p data-i18n="nx.ix.ga.i1.d">نرسم الشاشات ونجربها مع فريقك قبل البرمجة.</p>
+            </div>
+          </article>
+          <article class="nx-tile reveal">
+            <img src="css/p%20(18).jpg" alt="متجر على كل الأجهزة" data-i18n-alt="nx.ix.ga.i2" loading="lazy">
+            <div class="nx-tile-body">
+              <h3 data-i18n="nx.ix.ga.i2.t">متجر على كل الأجهزة</h3>
+              <p data-i18n="nx.ix.ga.i2.d">منتجاتك بنفس الجودة على الموبايل والتابلت والكمبيوتر.</p>
+            </div>
+          </article>
+          <article class="nx-tile reveal">
+            <img src="css/p%20(16).jpg" alt="تسليم يفرّح" data-i18n-alt="nx.ix.ga.i3" loading="lazy">
+            <div class="nx-tile-body">
+              <h3 data-i18n="nx.ix.ga.i3.t">تسليم يفرّح</h3>
+              <p data-i18n="nx.ix.ga.i3.d">نتابع معاك بعد الإطلاق لحد أول نتيجة.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- CTA Banner (Background Image) -->
     <section class="section section-bg-img bg-img-cta">
       <div class="container">
         <div class="cta-banner has-visual reveal">
           <div class="cta-body">
-          <h2 data-i18n="cta.title">جاهز لبناء موقع أو نظام يعمل لصالح شركتك؟</h2>
-          <p style="color:var(--text-on-dark-muted);" data-i18n="cta.desc">تواصل معنا الآن لمناقشة تفاصيل مشروعك والحصول على تصور واضح وخطة تنفيذ محددة تناسب نشاطك وأهدافك. نستمع إلى فكرتك أولاً، ثم نقترح الصفحات والوظائف المناسبة، ونعرض عليك جدولاً زمنياً وتكلفة مكتوبة قبل أن تبدأ أي خطوة.</p>
-          <ul class="cta-points"><li data-i18n="nx.cta.l1">رد سريع على واتساب</li><li data-i18n="nx.cta.l2">تصور مبدئي مكتوب</li><li data-i18n="nx.cta.l3">عرض سعر واضح ومفصل</li></ul>
-          <div class="cta-actions"><a href="contact.html" class="btn btn-orange" data-i18n="cta.btn">اطلب عرض سعر الآن</a><a href="tel:+201211101346" class="btn btn-outline-light cta-call"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="nx.cta.call">اتصل بنا الآن</span></a></div>
-          <div class="cta-meta">
-            <a href="tel:01211101346" class="bidi-plain">01211101346</a>
-            <span>·</span>
-            <a href="https://wa.me/201149364431" target="_blank" rel="noopener noreferrer" data-i18n="footer.wa">واتساب: 01149364431</a>
-            <span>·</span>
-            <span data-i18n="footer.addr">الجيزة - برج 38 الإداري</span>
+            <h2 data-i18n="cta.title">جاهز لبناء موقع أو نظام يعمل لصالح شركتك؟</h2>
+            <p style="color:var(--text-on-dark-muted);" data-i18n="cta.desc">تواصل معنا الآن لمناقشة تفاصيل مشروعك والحصول على تصور واضح وخطة تنفيذ محددة تناسب نشاطك وأهدافك. نستمع إلى فكرتك أولاً، ثم نقترح الصفحات والوظائف المناسبة، ونعرض عليك جدولاً زمنياً وتكلفة مكتوبة قبل أن تبدأ أي خطوة.</p>
+            <ul class="cta-points">
+              <li data-i18n="nx.cta.l1">رد سريع على واتساب</li>
+              <li data-i18n="nx.cta.l2">تصور مبدئي مكتوب</li>
+              <li data-i18n="nx.cta.l3">عرض سعر واضح ومفصل</li>
+            </ul>
+            <div class="cta-actions">
+              <a href="contact.html" class="btn btn-primary" data-i18n="cta.btn">اطلب عرض سعر الآن</a>
+              <a href="tel:+201211101346" class="btn btn-outline-light cta-call">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                <span data-i18n="nx.cta.call">اتصل بنا الآن</span>
+              </a>
+            </div>
+            <div class="cta-meta">
+              <a href="tel:01211101346" class="bidi-plain">01211101346</a>
+              <span>·</span>
+              <a href="https://wa.me/201149364431" target="_blank" rel="noopener noreferrer" data-i18n="footer.wa">واتساب: 01149364431</a>
+              <span>·</span>
+              <span data-i18n="footer.addr">الجيزة - برج 38 الإداري</span>
+            </div>
           </div>
-          </div>
-          <figure class="cta-visual"><img src="css/p%20(5).jpg" alt="فريق GMT Web يناقش مشروع عميل" data-i18n-alt="nx.cta.alt" loading="lazy"></figure>
+          <figure class="cta-visual">
+            <img src="css/p%20(5).jpg" alt="فريق GMT Web يناقش مشروع عميل" data-i18n-alt="nx.cta.alt" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
@@ -864,8 +1027,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo-card">
-            <img src="assets/logo.jpg" alt="GMT Web" width="116" height="38">
+          <a href="index.html" >
+            <img src="assets/logo-circle.png" alt="GMT Web" width="116" height="38">
           </a>
           <p data-i18n="footer.desc">شركة برمجة وتسويق رقمي في الجيزة، نبني مواقع إلكترونية، متاجر، وأنظمة إدارة متخصصة تساعد الشركات على تنظيم تشغيلها والوصول إلى عملائها بثقة واستدامة.</p>
         </div>

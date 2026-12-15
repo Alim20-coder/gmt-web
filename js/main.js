@@ -1,4 +1,4 @@
-/* === State & Helpers === */
+// js/main.js — GMT Web Interactive Core & 3D Parallax Engine
 const LANG_KEY = 'gmt_lang';
 const getCurrentLang = () => localStorage.getItem(LANG_KEY) || 'ar';
 
@@ -49,6 +49,12 @@ const applyLanguage = (lang) => {
     btn.setAttribute('aria-label', dict['lang.aria']);
   });
 
+  const arNums = ['١', '٢', '٣', '٤'];
+  const enNums = ['01', '02', '03', '04'];
+  document.querySelectorAll('.process-track .step-badge').forEach((badge, idx) => {
+    if (idx < 4) badge.textContent = lang === 'ar' ? arNums[idx] : enNums[idx];
+  });
+
   document.querySelectorAll('.project-card[data-title-ar]').forEach((card) => {
     const badge = card.querySelector('.badge-cat');
     const title = card.querySelector('h3');
@@ -59,10 +65,17 @@ const applyLanguage = (lang) => {
     if (desc) desc.textContent = card.dataset[`short${suffix}`] || '';
   });
 
+  // Reset default 3D resting angle for RTL vs LTR on Hero Stage
+  const heroStage = document.querySelector('.hx-stage');
+  if (heroStage && !heroStage.matches(':hover')) {
+    heroStage.style.setProperty('--tilt-x', '0deg');
+    heroStage.style.setProperty('--tilt-y', lang === 'ar' ? '8deg' : '-8deg');
+  }
+
   refreshDynamicModules();
 };
 
-/* === Scroll Progress & Header State === */
+/* === Scroll Progress & Floating Glass Capsule Header State === */
 const scrollProgressBar = document.createElement('div');
 scrollProgressBar.className = 'scroll-progress';
 scrollProgressBar.setAttribute('aria-hidden', 'true');
@@ -71,7 +84,7 @@ document.body.prepend(scrollProgressBar);
 const siteHeader = document.querySelector('.site-header');
 const onScroll = () => {
   const y = window.scrollY;
-  if (siteHeader) siteHeader.classList.toggle('scrolled', y > 40);
+  if (siteHeader) siteHeader.classList.toggle('scrolled', y > 24);
   const max = document.documentElement.scrollHeight - window.innerHeight;
   scrollProgressBar.style.width = max > 0 ? `${Math.min((y / max) * 100, 100)}%` : '0%';
 };
@@ -103,7 +116,10 @@ if (menuToggle && mobileDrawer) {
     link.addEventListener('click', () => toggleDrawer(false));
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) toggleDrawer(false);
+    if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+      toggleDrawer(false);
+      menuToggle.focus();
+    }
   });
 }
 
@@ -119,10 +135,10 @@ if (revealEls.length) {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
-        const delay = delayIndex * 60;
+        const delay = Math.min(delayIndex * 55, 280);
         el.style.transitionDelay = `${delay}ms`;
         el.classList.add('is-visible');
-        setTimeout(() => { el.style.transitionDelay = ''; }, delay + 500);
+        setTimeout(() => { el.style.transitionDelay = ''; }, delay + 550);
         delayIndex += 1;
         obs.unobserve(el);
       });
@@ -131,16 +147,53 @@ if (revealEls.length) {
   }
 }
 
-/* === Spotlight Card Glow === */
+/* === Interactive Spotlight Card Glow & 3D Hero Parallax Tilt === */
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('.card, .glass-card, .why-card, .nx-tile, .hx-path').forEach((card) => {
+  const spotlightCards = document.querySelectorAll(
+    '.card, .glass-card, .why-card, .step-card, .project-card, .detail-row, .nx-tile, .hx-path, .nx-stat, .nx-step'
+  );
+  spotlightCards.forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
       card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
   });
+
+  const heroStage = document.querySelector('.hx-stage');
+  if (heroStage && window.matchMedia('(pointer: fine)').matches) {
+    heroStage.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 1024) return;
+      const rect = heroStage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      heroStage.style.setProperty('--tilt-x', `${(-ny * 10).toFixed(2)}deg`);
+      heroStage.style.setProperty('--tilt-y', `${(nx * 12).toFixed(2)}deg`);
+    });
+
+    heroStage.addEventListener('mouseleave', () => {
+      const restY = getCurrentLang() === 'ar' ? '8deg' : '-8deg';
+      heroStage.style.setProperty('--tilt-x', '0deg');
+      heroStage.style.setProperty('--tilt-y', restY);
+    });
+  }
 }
+
+/* === Home Portfolio Preview Cards Navigation === */
+document.querySelectorAll('.project-card:not([data-title-ar])').forEach((card) => {
+  if (card.querySelector('a, button')) return;
+  card.classList.add('is-clickable');
+  card.setAttribute('role', 'link');
+  card.setAttribute('tabindex', '0');
+  const goWork = () => { window.location.href = 'work.html'; };
+  card.addEventListener('click', goWork);
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      goWork();
+    }
+  });
+});
 
 /* === FAQ Accordion === */
 const faqItems = document.querySelectorAll('.faq-item');
@@ -227,7 +280,11 @@ faqItems.forEach((item) => {
   };
 
   const syncModeButtons = () => {
-    modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.vmode === voiceMode));
+    modeBtns.forEach((b) => {
+      const active = b.dataset.vmode === voiceMode;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
   };
 
   const updateVoiceUI = () => {
@@ -444,6 +501,7 @@ faqItems.forEach((item) => {
     dock.style.display = 'none';
   });
 
+  syncModeButtons();
   updateVoiceUI();
   if (!localStorage.getItem(MUTE_KEY)) {
     window.addEventListener('load', () => setTimeout(() => playVoice(true), 350));
@@ -486,13 +544,13 @@ if (scopeBuilder) {
     const cfg = SCOPE_DATA[activeType][lang];
     const selectedFeats = Array.from(featBtns).filter((b) => b.classList.contains('active'));
 
-    titleEl.textContent = cfg.title;
+    if (titleEl) titleEl.textContent = cfg.title;
     const extraStack = [];
     const extraSteps = [];
     selectedFeats.forEach((b) => {
       const f = b.dataset.scopeFeat;
       if (f === 'bilingual') {
-        extraStack.push(lang === 'ar' ? 'RTL + LTR' : 'RTL + LTR');
+        extraStack.push('RTL + LTR');
         extraSteps.push(lang === 'ar' ? 'دعم كامل للغتين العربية والإنجليزية باتجاه منطقي صحيح' : 'Full Arabic RTL & English LTR parity');
       } else if (f === 'admin') {
         extraStack.push('Admin Panel');
@@ -512,31 +570,39 @@ if (scopeBuilder) {
     const finalStack = Array.from(new Set([...cfg.stack, ...extraStack]));
     const finalSteps = [...cfg.steps, ...extraSteps];
 
-    stackEl.innerHTML = finalStack.map((s) => `<span class="scope-tag">${s}</span>`).join('');
-    listEl.innerHTML = finalSteps.map((st) => `<li>${st}</li>`).join('');
+    if (stackEl) stackEl.innerHTML = finalStack.map((s) => `<span class="scope-tag">${s}</span>`).join('');
+    if (listEl) listEl.innerHTML = finalSteps.map((st) => `<li>${st}</li>`).join('');
 
-    const typeLabel = scopeBuilder.querySelector(`[data-scope-type="${activeType}"]`)?.textContent || '';
-    const featsText = selectedFeats.map((b) => b.textContent).join(lang === 'ar' ? '، ' : ', ');
+    const typeLabel = scopeBuilder.querySelector(`[data-scope-type="${activeType}"]`)?.textContent.trim() || '';
+    const featsText = selectedFeats.map((b) => b.textContent.trim()).join(lang === 'ar' ? '، ' : ', ');
     const waLines = lang === 'ar'
       ? [`مرحباً GMT Web، أرغب في تنفيذ التصور التالي:`, `نوع المشروع: ${typeLabel}`, featsText ? `المزايا المطلوبة: ${featsText}` : ''].filter(Boolean)
       : [`Hello GMT Web, I would like to build this scope:`, `Project Type: ${typeLabel}`, featsText ? `Selected Features: ${featsText}` : ''].filter(Boolean);
-    waBtn.href = `https://wa.me/201149364431?text=${encodeURIComponent(waLines.join('\n'))}`;
+    if (waBtn) waBtn.href = `https://wa.me/201149364431?text=${encodeURIComponent(waLines.join('\n'))}`;
   };
 
   window.gmtRefreshScope = renderScope;
 
   typeBtns.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      typeBtns.forEach((b) => b.classList.remove('active'));
+      typeBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       activeType = btn.dataset.scopeType;
       renderScope();
     });
   });
 
   featBtns.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      btn.classList.toggle('active');
+      const nextState = !btn.classList.contains('active');
+      btn.classList.toggle('active', nextState);
+      btn.setAttribute('aria-pressed', String(nextState));
       renderScope();
     });
   });
@@ -584,23 +650,28 @@ if (techInspector && techBtns.length) {
 
   const renderTech = () => {
     const data = TECH_INFO[activeTech][getCurrentLang()];
-    roleEl.textContent = data.role;
-    whenEl.textContent = data.when;
-    whyEl.textContent = data.why;
+    if (roleEl) roleEl.textContent = data.role;
+    if (whenEl) whenEl.textContent = data.when;
+    if (whyEl) whyEl.textContent = data.why;
   };
   window.gmtRefreshTech = renderTech;
 
   techBtns.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      techBtns.forEach((b) => b.classList.remove('active'));
+      techBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       activeTech = btn.dataset.tech;
       renderTech();
     });
   });
 }
 
-/* === Work: Project Modal + Device Switcher === */
+/* === Work: Project Modal + Device Switcher + Focus Restoration === */
 const modalBackdrop = document.getElementById('projectModal');
 if (modalBackdrop) {
   const modalTitle = modalBackdrop.querySelector('[data-modal-title]');
@@ -614,11 +685,16 @@ if (modalBackdrop) {
   const modalImpact = modalBackdrop.querySelector('[data-modal-impact]');
   const closeBtn = modalBackdrop.querySelector('.modal-close');
   const deviceBtns = modalBackdrop.querySelectorAll('.device-btn');
+  let lastTriggerEl = null;
 
   deviceBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      deviceBtns.forEach((b) => b.classList.remove('active'));
+      deviceBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       if (modalFrame) modalFrame.classList.toggle('is-mobile', btn.dataset.device === 'mobile');
     });
   });
@@ -627,28 +703,39 @@ if (modalBackdrop) {
     modalBackdrop.classList.remove('open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
   };
 
   document.querySelectorAll('[data-open-project]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const card = trigger.closest('.project-card');
       if (!card) return;
+      lastTriggerEl = trigger;
       const suffix = getCurrentLang() === 'ar' ? 'Ar' : 'En';
-      modalTitle.textContent = card.dataset[`title${suffix}`] || '';
-      modalCat.textContent = card.dataset[`cat${suffix}`] || '';
-      modalImg.src = card.dataset.img || '';
-      modalImg.alt = card.dataset[`title${suffix}`] || '';
-      modalOverview.textContent = card.dataset[`overview${suffix}`] || '';
-      modalChallenge.textContent = card.dataset[`challenge${suffix}`] || '';
-      modalSolution.textContent = card.dataset[`solution${suffix}`] || '';
-      modalServices.textContent = card.dataset[`services${suffix}`] || '';
+      if (modalTitle) modalTitle.textContent = card.dataset[`title${suffix}`] || '';
+      if (modalCat) modalCat.textContent = card.dataset[`cat${suffix}`] || '';
+      if (modalImg) {
+        modalImg.src = card.dataset.img || '';
+        modalImg.alt = card.dataset[`title${suffix}`] || '';
+      }
+      if (modalOverview) modalOverview.textContent = card.dataset[`overview${suffix}`] || '';
+      if (modalChallenge) modalChallenge.textContent = card.dataset[`challenge${suffix}`] || '';
+      if (modalSolution) modalSolution.textContent = card.dataset[`solution${suffix}`] || '';
+      if (modalServices) modalServices.textContent = card.dataset[`services${suffix}`] || '';
       if (modalImpact) {
         modalImpact.textContent = card.dataset[`impact${suffix}`] || (getCurrentLang() === 'ar'
           ? 'تنظيم مسار الطلب وتقليل الوقت الضائع في المتابعة اليدوية مع تجربة واضحة على كل الشاشات.'
           : 'Streamlined inquiry and order workflow reducing manual friction across all devices.');
       }
       if (modalFrame) modalFrame.classList.remove('is-mobile');
-      deviceBtns.forEach((b) => b.classList.toggle('active', b.dataset.device === 'desktop'));
+      deviceBtns.forEach((b) => {
+        const isDesk = b.dataset.device === 'desktop';
+        b.classList.toggle('active', isDesk);
+        b.setAttribute('aria-pressed', String(isDesk));
+      });
       modalBackdrop.classList.add('open');
       modalBackdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -697,18 +784,24 @@ if (roadmapSection) {
     const lang = getCurrentLang();
     const d = ROADMAP_DATA[activeStep];
     const t = d[lang];
-    rmTitle.textContent = t.title;
-    rmDesc.textContent = t.desc;
-    rmList.innerHTML = t.list.map((i) => `<li>${i}</li>`).join('');
-    rmImg.src = d.img;
-    rmImg.alt = t.title;
+    if (rmTitle) rmTitle.textContent = t.title;
+    if (rmDesc) rmDesc.textContent = t.desc;
+    if (rmList) rmList.innerHTML = t.list.map((i) => `<li>${i}</li>`).join('');
+    if (rmImg) {
+      rmImg.src = d.img;
+      rmImg.alt = t.title;
+    }
   };
   window.gmtRefreshRoadmap = renderRoadmap;
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      tabs.forEach((t) => t.classList.remove('active'));
+      tabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
       activeStep = tab.dataset.rmStep;
       renderRoadmap();
     });
@@ -725,6 +818,8 @@ if (contactForm) {
 
   const toast = document.createElement('div');
   toast.className = 'toast-notice';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
   document.body.appendChild(toast);
   let toastTimer;
   const showToast = (msg) => {
@@ -767,8 +862,12 @@ if (contactForm) {
 
   quickBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      quickBtns.forEach((b) => b.classList.remove('active'));
+      quickBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       const key = btn.dataset.qb;
       if (serviceSelect && key) serviceSelect.value = key;
       if (detailsArea && QUICK_BRIEFS[key]) {
@@ -782,7 +881,7 @@ if (contactForm) {
     e.preventDefault();
     const name = document.getElementById('clientName').value.trim();
     const phone = document.getElementById('clientPhone').value.trim();
-    const service = serviceSelect.options[serviceSelect.selectedIndex]?.textContent || '';
+    const service = serviceSelect.options[serviceSelect.selectedIndex]?.textContent.trim() || '';
     const details = detailsArea.value.trim();
     if (!name || !phone || !serviceSelect.value) return;
 
@@ -795,11 +894,11 @@ if (contactForm) {
   });
 }
 
-/* === Count-up numbers === */
+/* === Count-Up Numbers === */
 document.querySelectorAll('.nx-num').forEach((el) => {
   const to = Number(el.dataset.to) || 0;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
-  if (still) { el.textContent = to; return; }
+  if (still) { el.textContent = String(to); return; }
   el.textContent = '0';
   new IntersectionObserver((entries, obs) => {
     if (!entries[0].isIntersecting) return;
@@ -807,22 +906,61 @@ document.querySelectorAll('.nx-num').forEach((el) => {
     const t0 = performance.now();
     const tick = (t) => {
       const p = Math.min((t - t0) / 1300, 1);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }, { threshold: 0.4 }).observe(el);
 });
 
-/* === Init Language === */
+/* === Init Language & Smooth Animated Switcher === */
 applyLanguage(getCurrentLang());
+
+let isLangSwitching = false;
+
+const switchLanguageAnimated = (nextLang) => {
+  if (isLangSwitching) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    applyLanguage(nextLang);
+    if (typeof window.gmtSetVoiceLanguage === 'function') {
+      window.gmtSetVoiceLanguage(nextLang, true);
+    }
+    return;
+  }
+
+  isLangSwitching = true;
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll('.lang-toggle');
+
+  toggles.forEach((b) => b.classList.add('is-spinning'));
+  root.classList.add('lang-anim-active');
+  void root.offsetWidth;
+  root.classList.add('lang-anim-out');
+
+  setTimeout(() => {
+    applyLanguage(nextLang);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove('lang-anim-out');
+        if (typeof window.gmtSetVoiceLanguage === 'function') {
+          window.gmtSetVoiceLanguage(nextLang, true);
+        }
+      });
+    });
+
+    setTimeout(() => {
+      root.classList.remove('lang-anim-active');
+      toggles.forEach((b) => b.classList.remove('is-spinning'));
+      isLangSwitching = false;
+    }, 380);
+  }, 210);
+};
 
 document.querySelectorAll('.lang-toggle').forEach((btn) => {
   btn.addEventListener('click', () => {
     const next = getCurrentLang() === 'ar' ? 'en' : 'ar';
-    applyLanguage(next);
-    if (typeof window.gmtSetVoiceLanguage === 'function') {
-      window.gmtSetVoiceLanguage(next, true);
-    }
+    switchLanguageAnimated(next);
   });
 });

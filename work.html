@@ -15,36 +15,36 @@
   <meta property="og:url" content="https://www.gmtweb.online/work.html">
   <meta property="og:site_name" content="GMT Web">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Tajawal:wght@800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Tajawal:wght@800&display=swap">
-
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Brand icon and share image -->
+  <!-- Brand Icon & Share Image -->
   <link rel="icon" type="image/png" href="assets/logo-circle.png">
   <link rel="apple-touch-icon" href="assets/logo-circle.png">
-  <meta name="theme-color" content="#070D22">
+  <meta name="theme-color" content="#040914">
   <meta property="og:image" content="https://www.gmtweb.online/assets/logo-circle.png">
   <meta property="og:image:alt" content="شعار GMT Web">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.gmtweb.online/assets/logo-circle.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Tajawal:wght@700;800&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page-title="work.titleTag">
   <a class="skip-link" href="#main-content" data-i18n="skip">انتقل إلى المحتوى الرئيسي</a>
 
-  <!-- Header -->
+  <!-- Floating Glass Capsule Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo-card" aria-label="GMT Web">
-        <img src="assets/logo.jpg" alt="GMT Web" width="44" height="40">
-        <span class="brand-name bidi-plain">GMT <span class="brand-name-accent">Web</span></span>
+      <a href="index.html"   aria-label="GMT Web">
+        <img src="assets/logo-circle.png" alt="GMT Web" width="120" height="40">
       </a>
 
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html" data-i18n="nav.home">الرئيسية</a>
         <a href="about.html" data-i18n="nav.about">من نحن</a>
-        <a href="work.html" class="active" data-i18n="nav.work">الأعمال</a>
+        <a href="work.html" class="active" aria-current="page" data-i18n="nav.work">الأعمال</a>
         <a href="vision.html" data-i18n="nav.vision">رؤيتنا</a>
         <a href="contact.html" data-i18n="nav.contact">تواصل معنا</a>
       </nav>
@@ -65,12 +65,11 @@
   <!-- Mobile Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
     <div class="mobile-drawer-head">
-      <a href="index.html" class="logo-card">
-        <img src="assets/logo.jpg" alt="GMT Web" width="40" height="36">
-        <span class="brand-name bidi-plain">GMT <span class="brand-name-accent">Web</span></span>
+      <a href="index.html"  >
+        <img src="assets/logo-circle.png" alt="GMT Web" width="110" height="36">
       </a>
       <div style="display:flex; gap:10px; align-items:center;">
-        <button class="lang-toggle" type="button"><span class="lang-label">EN</span></button>
+        <button class="lang-toggle" type="button" aria-label="التبديل إلى اللغة الإنجليزية"><span class="lang-label">EN</span></button>
         <button class="menu-toggle drawer-close" type="button" aria-label="Close" style="display:inline-flex;">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
@@ -79,12 +78,12 @@
     <nav class="mobile-drawer-nav">
       <a href="index.html" data-i18n="nav.home">الرئيسية</a>
       <a href="about.html" data-i18n="nav.about">من نحن</a>
-      <a href="work.html" class="active" data-i18n="nav.work">الأعمال</a>
+      <a href="work.html" class="active" aria-current="page" data-i18n="nav.work">الأعمال</a>
       <a href="vision.html" data-i18n="nav.vision">رؤيتنا</a>
       <a href="contact.html" data-i18n="nav.contact">تواصل معنا</a>
     </nav>
     <div class="drawer-foot">
-      <a href="contact.html" class="btn btn-orange" style="width:100%;" data-i18n="nav.cta">اطلب عرض سعر</a>
+      <a href="contact.html" class="btn btn-primary" style="width:100%;" data-i18n="nav.cta">اطلب عرض سعر</a>
       <div class="drawer-meta">
         <a href="tel:01211101346" class="bidi-plain">01211101346</a>
         <span>·</span>
@@ -94,8 +93,13 @@
   </div>
 
   <main id="main-content">
-    <!-- Page Hero (Background Image) -->
+    <!-- Page Hero with Aurora Mesh -->
     <section class="page-hero hero-bg-img bg-img-work">
+      <div class="hx-bg" aria-hidden="true">
+        <i class="hx-grid"></i>
+        <i class="hx-orb o1"></i>
+        <i class="hx-orb o2"></i>
+      </div>
       <div class="container reveal">
         <span class="kicker" data-i18n="nav.work">الأعمال</span>
         <h1 data-i18n="work.hero.t">معرض أعمال وحلول رقمية متكاملة</h1>
@@ -140,7 +144,7 @@
       </div>
     </section>
 
-    <!-- Portfolio Grid (No Filter) -->
+    <!-- Portfolio Grid (Framed in Dark-Titanium Browser Bezels) -->
     <section class="section bg-surface">
       <div class="container">
         <div class="work-grid-3">
@@ -152,6 +156,7 @@
             data-overview-ar="متجر إلكتروني متكامل يعرض المنتجات بتصنيفات واضحة ويوفر مسار شراء سريع ومباشر من الهاتف." data-overview-en="A complete e-commerce storefront organizing products cleanly with a fast mobile checkout flow."
             data-challenge-ar="تشتت الزائر في المتاجر التقليدية وكثرة خطوات إتمام الطلب مما يسبب التردد قبل الدفع." data-challenge-en="Shoppers dropping off due to cluttered categories and overly complex multi-step checkout screens."
             data-solution-ar="بناء واجهة تصفح نظيفة مع تصفية فورية للمنتجات وسلة مشتريات من خطوة واحدة مرتبطة بلوحة إدارة الطلبات." data-solution-en="Built a clean storefront with instant product browsing and a one-step cart connected to an order management panel."
+            data-impact-ar="تسريع دورة إتمام الطلب عبر الهاتف وتقليل السلات المتروكة مع متابعة لحظية للمخزون والشحن." data-impact-en="Faster mobile checkout completion, fewer abandoned carts, and real-time stock and shipping visibility."
             data-services-ar="تصميم تجربة المستخدم، تطوير المتجر، ربط لوحة التحكم، تهيئة محركات البحث." data-services-en="UI/UX Design, Storefront Development, Admin Integration, Technical SEO.">
             <div class="project-thumb">
               <img src="css/p%20(17).jpg" alt="منصة بيع إلكترونية وإدارة طلبات" loading="lazy">
@@ -172,6 +177,7 @@
             data-overview-ar="موقع مؤسسي يبرز هوية الشركة وخدماتها ومشاريعها بأسلوب رصين يسهل على العميل طلب عرض سعر." data-overview-en="A corporate website presenting services, expertise, and projects with clear inquiry pathways."
             data-challenge-ar="عدم وجود واجهة رقمية تعكس حجم العمل الفعلي أو توضح الفارق بين الخدمات المقدمة." data-challenge-en="Lack of a structured digital presence reflecting the company’s actual scale and service scope."
             data-solution-ar="تنظيم المحتوى في أقسام واضحة مع مسار تواصل مباشر وربط فوري مع قنوات المبيعات." data-solution-en="Structured content architecture with direct sales funnels and fast mobile performance."
+            data-impact-ar="رفع مصداقية الشركة أمام العملاء الكبار وزيادة طلبات عروض الأسعار الواردة مباشرة لفريق المبيعات." data-impact-en="Stronger executive credibility and higher-quality quote requests routed directly to the sales team."
             data-services-ar="تصميم الهوية الرقمية، برمجة الواجهات، تحسين السرعة، التهيئة لمحركات البحث." data-services-en="Digital Identity, Frontend Engineering, Speed Optimization, SEO.">
             <div class="project-thumb">
               <img src="css/p%20(2).jpg" alt="موقع مؤسسي يعكس حجم شركتك" loading="lazy">
@@ -192,6 +198,7 @@
             data-overview-ar="نظام إدارة داخلي يربط المبيعات والمخزون والفواتير وصلاحيات الموظفين في بيئة عمل موحدة." data-overview-en="An internal management platform unifying sales, inventory, invoicing, and team permissions."
             data-challenge-ar="الاعتماد على ملفات متفرقة وتكرار إدخال البيانات بين الأقسام مما يبطئ متابعة العمل." data-challenge-en="Relying on fragmented spreadsheets and duplicate data entry across departments."
             data-solution-ar="تطوير قاعدة بيانات مركزية ولوحة تحكم بصلاحيات محددة لكل دور وظيفي وتقارير فورية." data-solution-en="Engineered a centralized database and role-based dashboard with real-time reporting."
+            data-impact-ar="توحيد بيانات الفروع والمخازن في مصدر واحد ومنع أخطاء النسخ اليدوي مع تقارير لحظية للإدارة." data-impact-en="Single source of truth across branches and warehouses, eliminating manual duplication and delays."
             data-services-ar="تحليل النظم، تصميم قاعدة البيانات، تطوير لوحة التحكم، تدريب الفريق." data-services-en="Systems Analysis, Database Design, Dashboard Development, Team Onboarding.">
             <div class="project-thumb">
               <img src="css/p%20(10).jpg" alt="نظام مركزي لإدارة الأقسام والعمليات" loading="lazy">
@@ -212,6 +219,7 @@
             data-overview-ar="تطبيق هاتف عملي يتيح للعملاء تصفح الخدمات، متابعة حالة الطلب، والتواصل المباشر." data-overview-en="A practical mobile app enabling clients to browse services, track orders, and message directly."
             data-challenge-ar="حاجة العملاء إلى وسيلة سريعة لمتابعة طلباتهم دون الحاجة للاتصال المتكرر." data-challenge-en="Clients needing instant status visibility without calling support repeatedly."
             data-solution-ar="تصميم تطبيق خفيف بواجهات واضحة وإشعارات فورية مرتبطة بلوحة الإدارة." data-solution-en="Designed a clean mobile app with push notifications linked directly to the admin panel."
+            data-impact-ar="تخفيف الضغط على خدمة العملاء عبر الإشعارات التلقائية ورفع معدل تكرار الطلب من الجوال." data-impact-en="Reduced support calls via automated status notifications and higher repeat customer bookings."
             data-services-ar="تصميم واجهات الموبايل، تطوير التطبيق، ربط الواجهة البرمجية، النشر على المتاجر." data-services-en="Mobile UI/UX, App Development, API Integration, Store Deployment.">
             <div class="project-thumb">
               <img src="css/p%20(7).jpg" alt="تطبيق موبايل للعملاء ومتابعة الطلبات" loading="lazy">
@@ -232,6 +240,7 @@
             data-overview-ar="موقع طبي يعرض التخصصات والأطباء مع نظام حجز مواعيد مسبق ينظم استقبال المرضى." data-overview-en="A clinic web platform displaying medical specialties and doctors with online appointment booking."
             data-challenge-ar="تزاحم الاستفسارات الهاتفية وصعوبة تنسيق المواعيد قبل حضور المريض للعيادة." data-challenge-en="Heavy phone call volume and difficulty organizing patient schedules before visits."
             data-solution-ar="بناء جدول مواعيد واضح عبر الموقع يوضح الأوقات المتاحة ويؤكد الحجز مباشرة." data-solution-en="Built a clear online booking schedule displaying available slots and instant confirmations."
+            data-impact-ar="تنظيم جدول العيادة اليومي وتقليل أوقات الانتظار مع سهولة حجز المريض لموعده على مدار الساعة." data-impact-en="Organized daily clinic schedules, shorter waiting room congestion, and 24/7 patient self-booking."
             data-services-ar="تصميم تجربة المريض، تطوير نظام الحجز، تهيئة الموقع للظهور في البحث المحلي." data-services-en="Patient UX Design, Booking Engine, Local Search Optimization.">
             <div class="project-thumb">
               <img src="css/p%20(16).jpg" alt="موقع عيادات وحجز مواعيد إلكتروني" loading="lazy">
@@ -252,6 +261,7 @@
             data-overview-ar="منصة ويب تفاعلية لعرض الوحدات والمشروعات مع بحث متقدم حسب المنطقة والمواصفات." data-overview-en="An interactive web showcase for units and developments with structured specification filters."
             data-challenge-ar="صعوبة استعراض التفاصيل والصور والمخططات عبر الملفات التقليدية." data-challenge-en="Difficulty presenting unit plans, photos, and specifications through static files."
             data-solution-ar="واجهة عرض بصرية منظمة تتيح للعميل مقارنة الوحدات وإرسال طلب معاينة فوراً." data-solution-en="Clean visual showcase allowing buyers to compare units and submit viewing requests immediately."
+            data-impact-ar="تأهيل المشترين الجادين قبل المكالمة البيعية وربط كل طلب معاينة بالوحدة المحددة تلقائياً." data-impact-en="Pre-qualified buyer leads linked directly to exact unit IDs for faster sales follow-up."
             data-services-ar="تصميم واجهة العرض، تطوير محرك البحث والتصفية، لوحة إدارة الوحدات." data-services-en="Showcase UI, Search Engine, Property Management Panel.">
             <div class="project-thumb">
               <img src="css/p%20(18).jpg" alt="منصة عرض الوحدات والمشروعات" loading="lazy">
@@ -272,6 +282,7 @@
             data-overview-ar="تطبيق ويب يربط مهام الفريق والملفات الإدارية في مساحة عمل واحدة تمنع فقدان البيانات." data-overview-en="A web workspace consolidating team tasks and records in one structured platform."
             data-challenge-ar="تراكم الملفات الورقية وصعوبة تتبع حالة المعاملات بين الموظفين." data-challenge-en="Scattered documents and slow status tracking across office staff."
             data-solution-ar="رقمنة خطوات العمل في شاشة متابعة فورية مع سجل تعديلات كامل لكل ملف." data-solution-en="Digitized workflow stages into a live tracking board with full activity history."
+            data-impact-ar="اختصار وقت البحث عن الملفات وحفظ سجل كامل لكل إجراء إداري بصلاحيات موثقة." data-impact-en="Instant record retrieval and full audit trails across staff operations."
             data-services-ar="تحليل سير العمل، برمجة تطبيق الويب، قواعد البيانات." data-services-en="Workflow Analysis, Web App Development, Database Engineering.">
             <div class="project-thumb">
               <img src="css/p%20(1).jpg" alt="تحويل ملفات المكتب إلى نظام شغال" loading="lazy">
@@ -292,6 +303,7 @@
             data-overview-ar="واجهة متابعة مالية وتشغيلية مصممة لمديري الشركات لقراءة الأداء من الهاتف والمكتب." data-overview-en="An executive reporting view built for business owners on mobile and desktop."
             data-challenge-ar="تأخر وصول التقارير الدورية وصعوبة قراءة الجداول الطويلة على الهاتف." data-challenge-en="Delayed manual reports and hard-to-read spreadsheets on mobile screens."
             data-solution-ar="لوحة رسوم بيانية واضحة تتحدث تلقائياً من قاعدة بيانات النظام." data-solution-en="Clean visual charts updating automatically from the central system database."
+            data-impact-ar="تمكين الإدارة من قراءة مؤشرات اليوم والفرع الأكثر نشاطاً في ثوانٍ دون انتظار تقارير يدوية." data-impact-en="Instant executive clarity on daily revenue and branch performance from any screen."
             data-services-ar="تصميم واجهات البيانات، برمجة التقارير، ربط API." data-services-en="Data UI Design, Reporting Engine, API Sync.">
             <div class="project-thumb">
               <img src="css/p%20(4).jpg" alt="لوحة أرقام ومؤشرات شغلك في شاشة واحدة" loading="lazy">
@@ -312,6 +324,7 @@
             data-overview-ar="صفحة هبوط مخصصة لحملات الإعلانات الممولة ترفع نسبة التحويل وتقلل تشتت الزائر." data-overview-en="A dedicated ad-campaign landing page designed to maximize inquiry conversion."
             data-challenge-ar="إرسال زيارات الإعلانات إلى صفحات عامة مزدحمة يؤدي إلى خروج الزوار سريعاً." data-challenge-en="Sending paid ad traffic to cluttered pages causes high bounce rates."
             data-solution-ar="تصميم صفحة موجهة برسالة واضحة ونموذج تواصل مباشر وسريع." data-solution-en="Built a focused single-goal page with clear value points and an instant contact trigger."
+            data-impact-ar="مضاعفة الاستفادة من ميزانية الإعلانات عبر توجيه الزائر لإجراء واحد واضح وسريع التحميل." data-impact-en="Higher return on ad spend by guiding visitors through a distraction-free conversion path."
             data-services-ar="كتابة تجربة الصفحة، التصميم، البرمجة السريعة، ربط التتبع." data-services-en="Conversion Copy Layout, UI Design, Fast Build, Analytics Setup.">
             <div class="project-thumb">
               <img src="css/p%20(5).jpg" alt="صفحة واحدة بهدف تسويقي محدد" loading="lazy">
@@ -332,6 +345,7 @@
             data-overview-ar="تطبيق موبايل خدمي يجمع قوائم الطلبات والإشعارات والحساب الشخصي بتصميم متباين واضح." data-overview-en="A mobile service application uniting requests, notifications, and profile views."
             data-challenge-ar="ازدحام القوائم في تطبيقات الخدمات مما يصعّب وصول المستخدم للخدمة المطلوبة." data-challenge-en="Overcrowded menus making it difficult for users to locate services fast."
             data-solution-ar="إعادة هيكلة الشاشات ببطاقات واضحة وأيقونات قياسية تسرّع الوصول لكل إجراء." data-solution-en="Re-architected screens with clean cards and consistent icons for quick navigation."
+            data-impact-ar="تقديم تجربة تصفح سلسة بيد واحدة على الجوال تقلل خطوات الطلب إلى أقل من نصف الوقت." data-impact-en="Smooth one-handed mobile navigation cutting service request steps in half."
             data-services-ar="تصميم واجهة المستخدم، تطوير الموبايل، اختبار التوافق." data-services-en="UI Design, Mobile Engineering, Usability Testing.">
             <div class="project-thumb">
               <img src="css/p%20(14).jpg" alt="تطبيق خدمات بواجهة عصرية داكنة" loading="lazy">
@@ -352,6 +366,7 @@
             data-overview-ar="إعادة بناء البنية التقنية لموقع خدمات ليتوافق مع معايير محركات البحث الحديثة." data-overview-en="Technical architecture overhaul aligning page speed and schema with Google indexing standards."
             data-challenge-ar="بطء التحميل وغياب الوسوم المنظمة يمنعان ظهور صفحات الموقع في نتائج البحث." data-challenge-en="Slow load times and missing metadata preventing search engines from ranking key pages."
             data-solution-ar="تحسين الكود، ضغط الأصول، وبناء خريطة موقع وبيانات مهيكلة دقيقة." data-solution-en="Optimized semantic HTML, compressed assets, and deployed XML sitemaps and JSON-LD."
+            data-impact-ar="تحسين سرعة فتح الصفحات على شبكات الجوال وجلب زيارات مستهدفة مستمرة من بحث جوجل." data-impact-en="Faster mobile load metrics and steady organic search inquiries without ad dependency."
             data-services-ar="تهيئة SEO تقنية، تحسين السرعة، تنظيم الروابط." data-services-en="Technical SEO, Performance Tuning, URL Architecture.">
             <div class="project-thumb">
               <img src="css/p%20(19).jpg" alt="موقع مهيأ تقنياً ليقرأه جوجل صح" loading="lazy">
@@ -372,6 +387,7 @@
             data-overview-ar="موقع عرض أعمال مخصص لشركات المقاولات والتوريدات والخدمات لإبراز قدراتها أمام العملاء الكبار." data-overview-en="A dedicated portfolio platform for contracting and B2B firms highlighting capabilities."
             data-challenge-ar="الاعتماد على ملفات PDF ثقيلة يصعب مشاركتها أو تصفحها عبر الجوال." data-challenge-en="Heavy PDF company profiles that are hard to browse or share on mobile devices."
             data-solution-ar="تحويل ملف الشركة إلى بوابة تفاعلية سريعة قابلة للمشاركة برابط مباشر." data-solution-en="Transformed static profiles into a fast interactive web showcase shareable via one link."
+            data-impact-ar="استبدال الملفات الثقيلة برابط احترافي فوري يفتح على أي هاتف ويسهل مشاركته في الاجتماعات." data-impact-en="Replaced bulky PDF attachments with an instant, mobile-ready link for B2B pitches."
             data-services-ar="تصميم الهوية الرقمية، برمجة البوابة، تحسين الأداء." data-services-en="Digital Identity, Web Development, Performance Optimization.">
             <div class="project-thumb">
               <img src="css/p%20(20).jpg" alt="منصة مشاريع تتكلم عن خبرة شركتك" loading="lazy">
@@ -430,7 +446,7 @@
             <div class="card-thumb">
               <img src="css/p%20(8).jpg" alt="الموقع السريع يبيع أكثر" loading="lazy">
             </div>
-            <h3 data-i18n="work.int.c1.t">الموقع السريع يحافظ على زوارك</h3>
+            <h3 data-i18n="work.int.c1.t" style="margin-block-start:22px; position:relative; z-index:2;">الموقع السريع يحافظ على زوارك</h3>
             <p data-i18n="work.int.c1.d">نحسّن بنية الصفحات وزمن الاستجابة لتقليل مغادرة الزوار ورفع جودة تجربة التصفح عبر الهواتف.</p>
           </article>
 
@@ -438,46 +454,112 @@
             <div class="card-thumb">
               <img src="css/p%20(11).jpg" alt="ربط أنظمة الشركة ببعضها" loading="lazy">
             </div>
-            <h3 data-i18n="work.int.c2.t">ربط أنظمة الشركة في مسار واحد</h3>
+            <h3 data-i18n="work.int.c2.t" style="margin-block-start:22px; position:relative; z-index:2;">ربط أنظمة الشركة في مسار واحد</h3>
             <p data-i18n="work.int.c2.d">نربط الموقع والمتجر بنظام الإدارة والمخازن والفواتير لتقليل التدخل اليدوي ومنع تضارب البيانات.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CTA (Background Image) -->
-    
+    <!-- Editorial Split 1: Dashboards & Reports -->
     <section class="section nx-sec">
       <div class="container nx-split">
-        <figure class="nx-frame reveal"><img src="css/p%20(6).jpg" alt="لوحة تحكم بإحصائيات المبيعات" data-i18n-alt="nx.wk.sp.cap" loading="lazy"><figcaption class="nx-cap" data-i18n="nx.wk.sp.cap">لوحة تحكم بإحصائيات المبيعات</figcaption></figure>
-        <div class="nx-text reveal"><span class="kicker" data-i18n="nx.wk.sp.k">أنظمة وتقارير</span><h2 data-i18n="nx.wk.sp.t">أرقامك قدامك في شاشة واحدة</h2><p data-i18n="nx.wk.sp.p">لوحات تحكم بتجمع المبيعات والطلبات والعملاء في مكان واحد، فتقرر بناءً على أرقام مش تخمين.</p><ul class="nx-list"><li data-i18n="nx.wk.sp.l1">تقارير يومية وشهرية جاهزة</li><li data-i18n="nx.wk.sp.l2">صلاحيات لكل موظف</li><li data-i18n="nx.wk.sp.l3">تصدير البيانات بضغطة</li></ul><a class="btn btn-primary" href="contact.html" data-i18n="nav.cta">اطلب عرض سعر</a></div>
+        <figure class="nx-frame reveal">
+          <img src="css/p%20(6).jpg" alt="لوحة تحكم بإحصائيات المبيعات" data-i18n-alt="nx.wk.sp.cap" loading="lazy">
+          <figcaption class="nx-cap" data-i18n="nx.wk.sp.cap">لوحة تحكم بإحصائيات المبيعات</figcaption>
+        </figure>
+        <div class="nx-text reveal">
+          <span class="kicker" data-i18n="nx.wk.sp.k">أنظمة وتقارير</span>
+          <h2 data-i18n="nx.wk.sp.t">أرقامك قدامك في شاشة واحدة</h2>
+          <p data-i18n="nx.wk.sp.p">لوحات تحكم بتجمع المبيعات والطلبات والعملاء في مكان واحد، فتقرر بناءً على أرقام مش تخمين.</p>
+          <ul class="nx-list">
+            <li data-i18n="nx.wk.sp.l1">تقارير يومية وشهرية جاهزة</li>
+            <li data-i18n="nx.wk.sp.l2">صلاحيات لكل موظف</li>
+            <li data-i18n="nx.wk.sp.l3">تصدير البيانات بضغطة</li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html" data-i18n="nav.cta">اطلب عرض سعر</a>
+        </div>
       </div>
     </section>
 
+    <!-- Editorial Gallery: Sectors -->
     <section class="section nx-sec alt">
       <div class="container">
-        <div class="section-head reveal"><span class="kicker" data-i18n="nx.wk.ga.k">قطاعات اشتغلنا فيها</span><h2 data-i18n="nx.wk.ga.t">شغل يناسب طبيعة كل نشاط</h2><p class="section-desc" data-i18n="nx.wk.ga.d">كل قطاع له احتياجه، فبنصمم الحل على مقاسه.</p></div>
-        <div class="nx-gallery"><article class="nx-tile reveal"><img src="css/p%20(14).jpg" alt="مطاعم وكافيهات" data-i18n-alt="nx.wk.ga.i1" loading="lazy"><div class="nx-tile-body"><h3 data-i18n="nx.wk.ga.i1.t">مطاعم وكافيهات</h3><p data-i18n="nx.wk.ga.i1.d">قوائم طعام وطلبات مباشرة.</p></div></article><article class="nx-tile reveal"><img src="css/p%20(18).jpg" alt="متاجر إلكترونية" data-i18n-alt="nx.wk.ga.i2" loading="lazy"><div class="nx-tile-body"><h3 data-i18n="nx.wk.ga.i2.t">متاجر إلكترونية</h3><p data-i18n="nx.wk.ga.i2.d">سلة شراء ودفع وإدارة مخزون.</p></div></article><article class="nx-tile reveal"><img src="css/p%20(19).jpg" alt="أنشطة خدمية" data-i18n-alt="nx.wk.ga.i3" loading="lazy"><div class="nx-tile-body"><h3 data-i18n="nx.wk.ga.i3.t">أنشطة خدمية</h3><p data-i18n="nx.wk.ga.i3.d">حجوزات ومتابعة عملاء في نظام واحد.</p></div></article></div>
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="nx.wk.ga.k">قطاعات اشتغلنا فيها</span>
+          <h2 data-i18n="nx.wk.ga.t">شغل يناسب طبيعة كل نشاط</h2>
+          <p class="section-desc" data-i18n="nx.wk.ga.d">كل قطاع له احتياجه، فبنصمم الحل على مقاسه.</p>
+        </div>
+        <div class="nx-gallery">
+          <article class="nx-tile reveal">
+            <img src="css/p%20(14).jpg" alt="مطاعم وكافيهات" data-i18n-alt="nx.wk.ga.i1" loading="lazy">
+            <div class="nx-tile-body">
+              <h3 data-i18n="nx.wk.ga.i1.t">مطاعم وكافيهات</h3>
+              <p data-i18n="nx.wk.ga.i1.d">قوائم طعام وطلبات مباشرة.</p>
+            </div>
+          </article>
+          <article class="nx-tile reveal">
+            <img src="css/p%20(18).jpg" alt="متاجر إلكترونية" data-i18n-alt="nx.wk.ga.i2" loading="lazy">
+            <div class="nx-tile-body">
+              <h3 data-i18n="nx.wk.ga.i2.t">متاجر إلكترونية</h3>
+              <p data-i18n="nx.wk.ga.i2.d">سلة شراء ودفع وإدارة مخزون.</p>
+            </div>
+          </article>
+          <article class="nx-tile reveal">
+            <img src="css/p%20(19).jpg" alt="أنشطة خدمية" data-i18n-alt="nx.wk.ga.i3" loading="lazy">
+            <div class="nx-tile-body">
+              <h3 data-i18n="nx.wk.ga.i3.t">أنشطة خدمية</h3>
+              <p data-i18n="nx.wk.ga.i3.d">حجوزات ومتابعة عملاء في نظام واحد.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- Editorial Split 2: E-Commerce Workflow -->
     <section class="section nx-sec alt">
       <div class="container nx-split">
-        <figure class="nx-frame reveal"><img src="css/p%20(2).jpg" alt="صاحب متجر يجهز طلباته" data-i18n-alt="nx.wk.s2.cap" loading="lazy"><figcaption class="nx-cap" data-i18n="nx.wk.s2.cap">صاحب متجر يجهز طلباته</figcaption></figure>
-        <div class="nx-text reveal"><span class="kicker" data-i18n="nx.wk.s2.k">تجارة إلكترونية</span><h2 data-i18n="nx.wk.s2.t">من الطلب لحد الشحن بدون لخبطة</h2><p data-i18n="nx.wk.s2.p">بنربط المتجر بإدارة الطلبات والمخزون، فصاحب المشروع يشوف كل طلب وحالته ويجهزه في وقته.</p><ul class="nx-list"><li data-i18n="nx.wk.s2.l1">إشعار فوري بكل طلب جديد</li><li data-i18n="nx.wk.s2.l2">تتبع حالة الشحن</li><li data-i18n="nx.wk.s2.l3">تنبيه بنفاد المخزون</li></ul><a class="btn btn-primary" href="contact.html" data-i18n="nav.cta">اطلب عرض سعر</a></div>
+        <figure class="nx-frame reveal">
+          <img src="css/p%20(2).jpg" alt="صاحب متجر يجهز طلباته" data-i18n-alt="nx.wk.s2.cap" loading="lazy">
+          <figcaption class="nx-cap" data-i18n="nx.wk.s2.cap">صاحب متجر يجهز طلباته</figcaption>
+        </figure>
+        <div class="nx-text reveal">
+          <span class="kicker" data-i18n="nx.wk.s2.k">تجارة إلكترونية</span>
+          <h2 data-i18n="nx.wk.s2.t">من الطلب لحد الشحن بدون لخبطة</h2>
+          <p data-i18n="nx.wk.s2.p">بنربط المتجر بإدارة الطلبات والمخزون، فصاحب المشروع يشوف كل طلب وحالته ويجهزه في وقته.</p>
+          <ul class="nx-list">
+            <li data-i18n="nx.wk.s2.l1">إشعار فوري بكل طلب جديد</li>
+            <li data-i18n="nx.wk.s2.l2">تتبع حالة الشحن</li>
+            <li data-i18n="nx.wk.s2.l3">تنبيه بنفاد المخزون</li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html" data-i18n="nav.cta">اطلب عرض سعر</a>
+        </div>
       </div>
     </section>
 
+    <!-- CTA (Background Image) -->
     <section class="section section-bg-img bg-img-cta">
       <div class="container">
         <div class="cta-banner has-visual reveal">
           <div class="cta-body">
-          <h2 data-i18n="work.cta.t">هل لديك مشروع مشابه أو فكرة تريد تنفيذها؟</h2>
-          <p style="color:var(--text-on-dark-muted);" data-i18n="work.cta.d">تواصل معنا لنناقش متطلبات مشروعك ونبني لك حلاً مخصصاً يناسب طبيعة عملك. أرسل لنا رابط مشروع يعجبك أو وصفاً مختصراً لفكرتك، وسنعود إليك بتصور مبدئي يوضح ما يمكن تنفيذه وكيف يخدم عملاءك.</p>
-          <ul class="cta-points"><li data-i18n="nx.cta.l1">رد سريع على واتساب</li><li data-i18n="nx.cta.l2">تصور مبدئي مكتوب</li><li data-i18n="nx.cta.l3">عرض سعر واضح ومفصل</li></ul>
-          <div class="cta-actions"><a href="contact.html" class="btn btn-orange" data-i18n="nav.cta">اطلب عرض سعر</a><a href="tel:+201211101346" class="btn btn-outline-light cta-call"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="nx.cta.call">اتصل بنا الآن</span></a></div>
+            <h2 data-i18n="work.cta.t">هل لديك مشروع مشابه أو فكرة تريد تنفيذها؟</h2>
+            <p style="color:var(--text-on-dark-muted);" data-i18n="work.cta.d">تواصل معنا لنناقش متطلبات مشروعك ونبني لك حلاً مخصصاً يناسب طبيعة عملك. أرسل لنا رابط مشروع يعجبك أو وصفاً مختصراً لفكرتك، وسنعود إليك بتصور مبدئي يوضح ما يمكن تنفيذه وكيف يخدم عملاءك.</p>
+            <ul class="cta-points">
+              <li data-i18n="nx.cta.l1">رد سريع على واتساب</li>
+              <li data-i18n="nx.cta.l2">تصور مبدئي مكتوب</li>
+              <li data-i18n="nx.cta.l3">عرض سعر واضح ومفصل</li>
+            </ul>
+            <div class="cta-actions">
+              <a href="contact.html" class="btn btn-primary" data-i18n="nav.cta">اطلب عرض سعر</a>
+              <a href="tel:+201211101346" class="btn btn-outline-light cta-call">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                <span data-i18n="nx.cta.call">اتصل بنا الآن</span>
+              </a>
+            </div>
           </div>
-          <figure class="cta-visual"><img src="css/p%20(16).jpg" alt="فريق GMT Web يناقش مشروع عميل" data-i18n-alt="nx.cta.alt" loading="lazy"></figure>
+          <figure class="cta-visual">
+            <img src="css/p%20(16).jpg" alt="فريق GMT Web يناقش مشروع عميل" data-i18n-alt="nx.cta.alt" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
@@ -498,12 +580,12 @@
       <div class="modal-device-bar">
         <span style="font-size:.9rem; font-weight:600; color:var(--text-muted);" data-i18n="work.dev.lbl">معاينة الشاشة:</span>
         <div class="device-switch" role="group" aria-label="Device Preview">
-          <button type="button" class="device-btn active" data-device="desktop" data-i18n="work.dev.desk">سطح المكتب</button>
-          <button type="button" class="device-btn" data-device="mobile" data-i18n="work.dev.mob">الجوال</button>
+          <button type="button" class="device-btn active" aria-pressed="true" data-device="desktop" data-i18n="work.dev.desk">سطح المكتب</button>
+          <button type="button" class="device-btn" aria-pressed="false" data-device="mobile" data-i18n="work.dev.mob">الجوال</button>
         </div>
       </div>
       <div class="modal-frame">
-        <img class="modal-img" data-modal-img src="" alt="">
+        <img class="modal-img" data-modal-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
       </div>
       <div class="modal-sections">
         <div class="modal-block">
@@ -535,8 +617,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo-card">
-            <img src="assets/logo.jpg" alt="GMT Web" width="116" height="38">
+          <a href="index.html"  >
+            <img src="assets/logo-circle.png" alt="GMT Web" width="80" height="40">
           </a>
           <p data-i18n="footer.desc">شركة برمجة وتسويق رقمي في الجيزة، نبني مواقع إلكترونية، متاجر، وأنظمة إدارة متخصصة تساعد الشركات على تنظيم تشغيلها والوصول إلى عملائها بثقة واستدامة.</p>
         </div>
