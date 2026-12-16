@@ -527,10 +527,6 @@ window.GMT_I18N = {
     'voice.ready': 'بروتوكول الصوت جاهز',
     'voice.speaking': 'جاري التشغيل...',
     'voice.tap': 'اضغط لتشغيل الترحيب',
-    'voice.both': 'AR+EN',
-    'voice.ar': 'عربي',
-    'voice.en': 'EN',
-    'voice.noAr': 'افتح بمتصفح Edge أو Chrome للصوت العربي',
 
     /* Home: Interactive Scope Builder */
     'sc.kicker': 'صمّم خطتك الآن',
@@ -1110,10 +1106,6 @@ window.GMT_I18N = {
     'voice.ready': 'Voice Protocol Ready',
     'voice.speaking': 'Speaking...',
     'voice.tap': 'Tap for Voice Intro',
-    'voice.both': 'AR+EN',
-    'voice.ar': 'AR',
-    'voice.en': 'EN',
-    'voice.noAr': 'Use Edge or Chrome for Arabic voice',
 
     /* Home: Interactive Scope Builder */
     'sc.kicker': 'Plan Your Build',

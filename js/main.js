@@ -214,29 +214,23 @@ faqItems.forEach((item) => {
   });
 });
 
-/* === Bilingual Voice Welcome Protocol (Audio File + SpeechSynthesis Fallback) === */
+/* === English Voice Welcome (Audio File + SpeechSynthesis Fallback) — speaks English on both the Arabic and English pages === */
 (() => {
-  const VOICE_SCRIPTS = {
-    ar: 'أهلاً بكم في شركة جي إم تي ويب للبرمجة والتسويق الرقمي في الجيزة. نبني مواقع الشركات، المتاجر الإلكترونية، وتطبيقات الأعمال والأنظمة المخصصة التي تعمل لصالح شغلك.',
-    en: 'Welcome to GMT Web for software engineering and digital marketing in Giza. We design corporate websites, online stores, and custom systems that work for your business.'
-  };
-
-  const AUDIO_FILES = {
-    ar: 'assets/welcome-ar.mp3',
-    en: 'assets/welcome-en.mp3'
-  };
+  const VOICE_SCRIPT = 'Welcome to GMT Web for software engineering and digital marketing in Giza. We design corporate websites, online stores, and custom systems that work for your business.';
+  const AUDIO_FILE = 'assets/welcome-en.mp3';
 
   const MUTE_KEY = 'gmt_voice_muted';
-  let voiceMode = getCurrentLang() === 'en' ? 'en' : 'ar';
+  const PLAYED_KEY = 'gmt_voice_played'; // per browser tab session: welcome plays once, not on every page
   let isSpeaking = false;
   let waitingGesture = false;
-  let noArabicVoice = false;
   let activeAudio = null;
   let captionTimer;
+  let gestureCleanup = null;
 
   const caption = document.createElement('div');
   caption.id = 'voiceCaption';
-  caption.className = 'voice-caption';
+  caption.className = 'voice-caption bidi-plain';
+  caption.setAttribute('lang', 'en');
   caption.setAttribute('aria-live', 'polite');
 
   const dock = document.createElement('aside');
@@ -248,11 +242,6 @@ faqItems.forEach((item) => {
       <span class="voice-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
       <span id="voicePlayLabel"></span>
     </button>
-    <div class="voice-mode" role="group" aria-label="Voice Language">
-      <button type="button" class="voice-lang-btn${voiceMode === 'ar' ? ' active' : ''}" data-vmode="ar">عربي</button>
-      <button type="button" class="voice-lang-btn${voiceMode === 'en' ? ' active' : ''}" data-vmode="en">EN</button>
-      <button type="button" class="voice-lang-btn" data-vmode="both">AR+EN</button>
-    </div>
     <span class="voice-status" id="voiceStatus"></span>
     <button type="button" class="voice-hide" id="voiceHideBtn" aria-label="Hide Voice Bar">
       <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -265,7 +254,14 @@ faqItems.forEach((item) => {
   const playLabel = document.getElementById('voicePlayLabel');
   const statusEl = document.getElementById('voiceStatus');
   const hideBtn = document.getElementById('voiceHideBtn');
-  const modeBtns = dock.querySelectorAll('.voice-lang-btn');
+
+  const hasPlayed = () => {
+    try { return sessionStorage.getItem(PLAYED_KEY) === '1'; } catch (_) { return false; }
+  };
+
+  const markPlayed = () => {
+    try { sessionStorage.setItem(PLAYED_KEY, '1'); } catch (_) { /* storage unavailable */ }
+  };
 
   const showCaption = (text, ms = 6500) => {
     clearTimeout(captionTimer);
@@ -279,14 +275,7 @@ faqItems.forEach((item) => {
     caption.classList.remove('show');
   };
 
-  const syncModeButtons = () => {
-    modeBtns.forEach((b) => {
-      const active = b.dataset.vmode === voiceMode;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-  };
-
+  // Labels follow the site language; the spoken welcome is always English.
   const updateVoiceUI = () => {
     const dict = (window.GMT_I18N && window.GMT_I18N[getCurrentLang()]) || {};
     dock.classList.toggle('is-speaking', isSpeaking);
@@ -294,11 +283,9 @@ faqItems.forEach((item) => {
     if (statusEl) {
       statusEl.textContent = isSpeaking
         ? (dict['voice.speaking'] || 'جاري التشغيل...')
-        : noArabicVoice && voiceMode !== 'en'
-          ? (dict['voice.noAr'] || 'افتح بمتصفح Edge أو Chrome للصوت العربي')
-          : waitingGesture
-            ? (dict['voice.tap'] || 'اضغط لتشغيل الترحيب')
-            : (dict['voice.ready'] || 'بروتوكول الصوت جاهز');
+        : waitingGesture
+          ? (dict['voice.tap'] || 'اضغط لتشغيل الترحيب')
+          : (dict['voice.ready'] || 'بروتوكول الصوت جاهز');
     }
   };
   window.gmtRefreshVoiceUI = updateVoiceUI;
@@ -315,24 +302,28 @@ faqItems.forEach((item) => {
     updateVoiceUI();
   };
 
-  const tryAudioFile = (lang) => new Promise((resolve) => {
-    const audio = new Audio(AUDIO_FILES[lang]);
+  // Optional pre-recorded file. A missing file fails almost instantly; the long timeout only protects slow hosting.
+  const tryAudioFile = () => new Promise((resolve) => {
+    const audio = new Audio();
+    audio.preload = 'auto';
     let settled = false;
     const done = (ok) => {
       if (settled) return;
       settled = true;
       resolve(ok ? audio : null);
     };
-    audio.addEventListener('canplaythrough', () => done(true), { once: true });
+    audio.addEventListener('canplay', () => done(true), { once: true });
     audio.addEventListener('error', () => done(false), { once: true });
-    setTimeout(() => done(false), 600);
+    setTimeout(() => done(false), 4000);
+    audio.src = AUDIO_FILE;
     audio.load();
   });
 
   const waitForVoices = () => new Promise((resolve) => {
     if (!('speechSynthesis' in window)) { resolve([]); return; }
+    const hasEnglish = (list) => list.some((v) => (v.lang || '').toLowerCase().startsWith('en'));
     const current = window.speechSynthesis.getVoices();
-    if (current.some((v) => v.lang && v.lang.toLowerCase().startsWith('ar'))) {
+    if (hasEnglish(current)) {
       resolve(current);
       return;
     }
@@ -344,49 +335,48 @@ faqItems.forEach((item) => {
       resolve(window.speechSynthesis.getVoices());
     };
     const onVoices = () => {
-      const list = window.speechSynthesis.getVoices();
-      if (list.some((v) => v.lang && v.lang.toLowerCase().startsWith('ar'))) finish();
+      if (hasEnglish(window.speechSynthesis.getVoices())) finish();
     };
     window.speechSynthesis.addEventListener('voiceschanged', onVoices);
     setTimeout(finish, 1100);
   });
 
-  const pickVoice = (voices, langPrefix) => {
-    const arRegex = /arab|العربية|salma|shakir|hoda|naayf|tarik|maged|laila|zeina|fatima|hamdan/i;
-    const candidates = voices.filter((v) => {
-      const l = (v.lang || '').toLowerCase();
-      if (langPrefix === 'ar') return l.startsWith('ar') || arRegex.test(v.name || '');
-      return l.startsWith(langPrefix);
-    });
+  const pickVoice = (voices) => {
+    const candidates = voices.filter((v) => (v.lang || '').toLowerCase().startsWith('en'));
     if (!candidates.length) return null;
-    if (langPrefix === 'ar') {
-      return candidates.find((v) => /natural|google|online|salma|shakir/i.test(v.name || '') && /eg/i.test(v.lang || ''))
-        || candidates.find((v) => /natural|google|online|salma|shakir/i.test(v.name || ''))
-        || candidates.find((v) => (v.lang || '').toLowerCase().startsWith('ar-eg'))
-        || candidates[0];
-    }
-    return candidates.find((v) => /natural|google|online/i.test(v.name || '')) || candidates[0];
+    return candidates.find((v) => /natural|online/i.test(v.name || '') && /en[-_](us|gb)/i.test(v.lang || ''))
+      || candidates.find((v) => /natural|google|online/i.test(v.name || ''))
+      || candidates.find((v) => /en[-_]us/i.test(v.lang || ''))
+      || candidates[0];
   };
 
+  const clearGestureWait = () => {
+    if (gestureCleanup) {
+      gestureCleanup();
+      gestureCleanup = null;
+    }
+    waitingGesture = false;
+  };
+
+  // Browsers block sound before the first tap/key; wait for it once, then play.
   const attachGestureAutoResume = () => {
+    if (gestureCleanup) return;
     waitingGesture = true;
     isSpeaking = false;
     updateVoiceUI();
     const resumeOnGesture = (e) => {
-      if (e.target && e.target.closest('.lang-toggle, .voice-dock')) return;
-      if (dock.style.display !== 'none' && !localStorage.getItem(MUTE_KEY)) {
-        waitingGesture = false;
-        playVoice(false);
-      }
+      if (e.target && e.target.closest && e.target.closest('.lang-toggle, .voice-dock')) return;
+      if (dock.style.display === 'none' || localStorage.getItem(MUTE_KEY)) return;
+      playVoice(false);
     };
-    ['pointerdown', 'keydown'].forEach((ev) => {
-      document.addEventListener(ev, resumeOnGesture, { once: true });
-    });
+    const events = ['pointerdown', 'keydown'];
+    events.forEach((ev) => document.addEventListener(ev, resumeOnGesture));
+    gestureCleanup = () => events.forEach((ev) => document.removeEventListener(ev, resumeOnGesture));
   };
 
   const playVoice = async (isAuto = false) => {
+    clearGestureWait();
     stopVoice();
-    noArabicVoice = false;
 
     const finish = () => {
       isSpeaking = false;
@@ -395,89 +385,58 @@ faqItems.forEach((item) => {
       setTimeout(() => { if (!isSpeaking) hideCaption(); }, 1800);
     };
 
-    const playLang = async (lang, onDone) => {
-      const audio = await tryAudioFile(lang);
-      if (audio) {
-        activeAudio = audio;
-        audio.onended = onDone;
-        audio.onerror = onDone;
-        try {
-          await audio.play();
-          waitingGesture = false;
-          isSpeaking = true;
-          showCaption(VOICE_SCRIPTS[lang], 0);
-          updateVoiceUI();
+    const audio = await tryAudioFile();
+    if (audio) {
+      activeAudio = audio;
+      audio.onended = finish;
+      audio.onerror = finish;
+      try {
+        await audio.play();
+        markPlayed();
+        isSpeaking = true;
+        showCaption(VOICE_SCRIPT, 0);
+        updateVoiceUI();
+        return;
+      } catch (_) {
+        activeAudio = null;
+        if (isAuto) {
+          attachGestureAutoResume();
           return;
-        } catch (_) {
-          activeAudio = null;
-          if (isAuto) {
-            attachGestureAutoResume();
-            return;
-          }
         }
       }
-
-      if (!('speechSynthesis' in window)) {
-        onDone();
-        return;
-      }
-
-      const voices = await waitForVoices();
-      const matchedVoice = pickVoice(voices, lang);
-
-      if (lang === 'ar' && !matchedVoice && voices.length > 0) {
-        noArabicVoice = true;
-        waitingGesture = false;
-        isSpeaking = false;
-        showCaption(VOICE_SCRIPTS.ar, 7500);
-        updateVoiceUI();
-        return;
-      }
-
-      let started = false;
-      const u = new SpeechSynthesisUtterance(VOICE_SCRIPTS[lang]);
-      u.lang = (matchedVoice && matchedVoice.lang) || (lang === 'ar' ? 'ar-EG' : 'en-US');
-      u.rate = 0.97;
-      if (matchedVoice) u.voice = matchedVoice;
-
-      u.onstart = () => {
-        started = true;
-        waitingGesture = false;
-        isSpeaking = true;
-        showCaption(VOICE_SCRIPTS[lang], 0);
-        updateVoiceUI();
-      };
-      u.onerror = () => finish();
-      u.onend = () => onDone(started);
-      window.speechSynthesis.speak(u);
-
-      if (isAuto) {
-        setTimeout(() => {
-          if (!started && !window.speechSynthesis.speaking && !noArabicVoice) {
-            attachGestureAutoResume();
-          }
-        }, 550);
-      }
-    };
-
-    if (voiceMode === 'en') {
-      await playLang('en', finish);
-    } else if (voiceMode === 'both') {
-      await playLang('ar', (ok) => {
-        if (ok !== false) playLang('en', finish);
-        else finish();
-      });
-    } else {
-      await playLang('ar', finish);
     }
-  };
 
-  window.gmtSetVoiceLanguage = (lang, autoPlay = true) => {
-    voiceMode = lang === 'en' ? 'en' : 'ar';
-    syncModeButtons();
-    if (dock.style.display === 'none') return;
-    if (autoPlay && !localStorage.getItem(MUTE_KEY)) playVoice(false);
-    else updateVoiceUI();
+    if (!('speechSynthesis' in window)) {
+      finish();
+      return;
+    }
+
+    const voices = await waitForVoices();
+    const matchedVoice = pickVoice(voices);
+
+    let started = false;
+    const u = new SpeechSynthesisUtterance(VOICE_SCRIPT);
+    u.lang = (matchedVoice && matchedVoice.lang) || 'en-US';
+    u.rate = 0.97;
+    if (matchedVoice) u.voice = matchedVoice;
+
+    u.onstart = () => {
+      started = true;
+      markPlayed();
+      waitingGesture = false;
+      isSpeaking = true;
+      showCaption(VOICE_SCRIPT, 0);
+      updateVoiceUI();
+    };
+    u.onerror = () => finish();
+    u.onend = () => finish();
+    window.speechSynthesis.speak(u);
+
+    if (isAuto) {
+      setTimeout(() => {
+        if (!started && !window.speechSynthesis.speaking) attachGestureAutoResume();
+      }, 550);
+    }
   };
 
   playBtn.addEventListener('click', () => {
@@ -486,24 +445,15 @@ faqItems.forEach((item) => {
     else playVoice(false);
   });
 
-  modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      localStorage.removeItem(MUTE_KEY);
-      voiceMode = btn.dataset.vmode;
-      syncModeButtons();
-      playVoice(false);
-    });
-  });
-
   hideBtn.addEventListener('click', () => {
     localStorage.setItem(MUTE_KEY, '1');
+    clearGestureWait();
     stopVoice();
     dock.style.display = 'none';
   });
 
-  syncModeButtons();
   updateVoiceUI();
-  if (!localStorage.getItem(MUTE_KEY)) {
+  if (!localStorage.getItem(MUTE_KEY) && !hasPlayed()) {
     window.addEventListener('load', () => setTimeout(() => playVoice(true), 350));
   }
 })();
@@ -923,9 +873,6 @@ const switchLanguageAnimated = (nextLang) => {
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     applyLanguage(nextLang);
-    if (typeof window.gmtSetVoiceLanguage === 'function') {
-      window.gmtSetVoiceLanguage(nextLang, true);
-    }
     return;
   }
 
@@ -944,9 +891,6 @@ const switchLanguageAnimated = (nextLang) => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         root.classList.remove('lang-anim-out');
-        if (typeof window.gmtSetVoiceLanguage === 'function') {
-          window.gmtSetVoiceLanguage(nextLang, true);
-        }
       });
     });
 
