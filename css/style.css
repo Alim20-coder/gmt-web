@@ -979,29 +979,29 @@ html.lang-anim-out .mobile-drawer.open {
   width: fit-content;
   max-width: 100%;
   margin-block-end: var(--sp-3);
-  border-radius: 12px;
+  border-radius: 7px;
   overflow: hidden;
   background: #F0F9FF;
-  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.18), 0 18px 38px -14px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), 0 9px 19px -7px rgba(0, 0, 0, 0.75);
 }
 
 .tax-plate-label {
   display: flex;
   flex: 1 0 auto;
   align-items: center;
-  padding: 10px 18px;
+  padding: 4px 9px;
   background: #0369A1;
   color: var(--white);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.65rem;
 }
 
 .tax-plate-num {
   flex: 1 0 auto;
-  padding: 8px 20px;
+  padding: 3px 10px;
   color: var(--bg);
   font-family: 'Plus Jakarta Sans', var(--font-body);
-  font-size: 1.55rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;
