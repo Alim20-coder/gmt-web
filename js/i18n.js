@@ -1,4 +1,3 @@
-// js/i18n.js — GMT Web Bilingual Dictionary (AR / EN)
 window.GMT_I18N = {
   ar: {
     'skip': 'انتقل إلى المحتوى الرئيسي',
@@ -11,7 +10,6 @@ window.GMT_I18N = {
     'lang.btn': 'EN',
     'lang.aria': 'التبديل إلى اللغة الإنجليزية',
 
-    /* Footer */
     'footer.desc': 'شركة برمجة وتسويق رقمي في الجيزة، نبني مواقع إلكترونية، متاجر، وأنظمة إدارة متخصصة تساعد الشركات على تنظيم تشغيلها والوصول إلى عملائها بثقة واستدامة دون تعقيد تقني.',
     'footer.services': 'الخدمات',
     'footer.pages': 'الصفحات',
@@ -25,7 +23,6 @@ window.GMT_I18N = {
     'footer.addr': 'الجيزة - برج 38 الإداري',
     'footer.copy': 'جميع الحقوق محفوظة لشركة GMT Web',
 
-    /* Home - Hero & Dashboard UI */
     'home.titleTag': 'GMT Web | تصميم مواقع وأنظمة برمجية في الجيزة، مصر',
     'hero.titleHtml': 'مواقع وأنظمة <span class="accent-underline">بتشتغل</span> لصالح شغلك',
     'hero.lead': 'في GMT Web نصمّم ونبرمج مواقع الشركات، المتاجر الإلكترونية، وتطبيقات الأعمال والأنظمة الإدارية المخصصة التي ترتّب دورة عملك اليومية، وتمنح عملاءك تجربة واضحة وسريعة تحوّل الزائر إلى عميل فعلي بثقة واستقرار طويل المدى. ونبدأ دائماً بفهم نشاطك وجمهورك، ثم نختار الشكل والتقنية الأنسب لك، ونبقى بجانبك بعد الإطلاق لنتأكد أن موقعك يعمل ويحقق هدفه.',
@@ -34,10 +31,10 @@ window.GMT_I18N = {
     'hero.t1': 'فهم كامل لطبيعة نشاطك',
     'hero.t2': 'ملكية كاملة للكود والصلاحيات',
     'hero.t3': 'دعم فني مستمر بعد التسليم',
+    'hero.tax': 'الرقم الضريبي',
     'hero.ui.growth': 'مؤشر نمو الطلبات',
     'hero.ui.perf': 'كفاءة الأداء',
 
-    /* Infinite Glass Marquee */
     'mq.1': 'تصميم مواقع الشركات الكبرى',
     'mq.2': 'متاجر إلكترونية سريعة التحويل',
     'mq.3': 'أنظمة ERP و CRM مخصصة',
@@ -47,7 +44,6 @@ window.GMT_I18N = {
     'mq.7': 'استضافة سحابية وحماية استباقية',
     'mq.8': 'واجهات ثنائية اللغة RTL / LTR',
 
-    /* Home - Services */
     'srv.kicker': 'ماذا نقدم',
     'srv.title': 'حلول رقمية متكاملة تبني حضورك وتدير تشغيلك',
     'srv.desc': 'نغطي دورة العمل الرقمية بالكامل، بدءاً من الواجهة التي يراها عميلك لأول مرة، مروراً بتجربة الشراء والحجز السلسة، وصولاً إلى الأنظمة الداخلية والتسويق الرقمي القائم على قراءة البيانات وتحسين النتائج. وكل خدمة من هذه الخدمات تُنفَّذ بالتنسيق مع بقية الخدمات، فلا تحتاج إلى التعامل مع أكثر من جهة أو تكرار الشرح مع كل فريق جديد.',
@@ -65,7 +61,6 @@ window.GMT_I18N = {
     'srv.c6.d': 'مراقبة استباقية، نسخ احتياطي دوري، وتحديثات أمنية مستمرة تحفظ استقرار موقعك وأنظمتك وتمنع التوقف المفاجئ طوال العام.',
     'srv.more': 'استعرض النماذج',
 
-    /* Home - Sectors */
     'sec.kicker': 'القطاعات التي نخدمها',
     'sec.title': 'حلول مصممة على مقاس طبيعة نشاطك التجاري',
     'sec.desc': 'لكل قطاع دورة بيع وتواصل مختلفة؛ لذلك نبني كل موقع أو نظام بما يخدم طريقة اتخاذ القرار لدى عميلك الفعلي ويزيل العقبات أمام فريقك. ولذلك تختلف صفحة مطعم عن متجر ملابس، ويختلف نظام حجوزات عن موقع شركة، حتى لو بدت الفكرة متشابهة من الخارج.',
@@ -82,7 +77,6 @@ window.GMT_I18N = {
     'sec.s6.t': 'التوزيع والشركات متعددة الفروع',
     'sec.s6.d': 'أنظمة ERP و CRM تربط الفروع والمخازن والمندوبين وتوفر تقارير فورية للإدارة العليا لمتابعة سير العمل.',
 
-    /* Home - Why GMT */
     'why.kicker': 'لماذا GMT Web',
     'why.title': 'منهجية هندسية تضع استقرار مشروعك في المقدمة',
     'why.desc': 'نحن لا نبدأ برسم الواجهات قبل فهم طريقة عملك الفعلية، ونلتزم ببناء بنية تقنية واضحة تمنحك السيطرة الكاملة والقدرة على التوسع المستمر. ولهذا نوثق المتطلبات كتابياً، ونعرض عليك كل مرحلة قبل اعتمادها، ونسلمك المشروع بملفاته وصلاحياته كاملة حتى تبقى قراراتك في يدك.',
@@ -95,7 +89,6 @@ window.GMT_I18N = {
     'why.w4.t': 'دعم فني ومرافقة بعد التسليم',
     'why.w4.d': 'نرافق فريقك أثناء الإطلاق والتشغيل الفعلي، ونوفر تدريباً عملياً على لوحة التحكم مع استجابة سريعة لأي تحديثات أو صيانة وقائية تحتاجها لضمان استمرار العمل بلا توقف.',
 
-    /* Home - Process */
     'proc.kicker': 'كيف نعمل',
     'proc.title': 'خطوات واضحة من تحليل الفكرة حتى الإطلاق والاستقرار',
     'proc.desc': 'نسير وفق مراحل موثقة تضمن لك وضوح الرؤية ومتابعة التقدم خطوة بخطوة والوصول إلى تسليم مطابق للاتفاق دون مفاجآت. ويعرف فريقك في كل مرحلة ما أُنجز وما هو قادم وما نحتاجه منك، فيسير العمل بإيقاع واضح من أول اجتماع حتى يوم التشغيل.',
@@ -108,7 +101,6 @@ window.GMT_I18N = {
     'proc.s4.t': 'الإطلاق والمتابعة المستمرة',
     'proc.s4.d': 'نشر المشروع على الخادم، تسليم الصلاحيات كاملة، تدريب فريقك، وتقديم الدعم الفني والمتابعة الدورية لضمان أفضل أداء.',
 
-    /* Home - Detailed Services */
     'det.kicker': 'الخدمات بالتفصيل',
     'det.title': 'بنية تقنية متكاملة تخدم كل مرحلة من نمو شركتك',
     'det.desc': 'نصمم كل حل ليصبح أداة عمل منتجة داخل شركتك، تربط بين التسويق الرقمي، خدمة العملاء، والإدارة الداخلية في منظومة واحدة. فيصل الطلب من الموقع إلى فريق المبيعات ثم إلى الإدارة دون نسخ يدوي، وتتوفر لك تقارير تساعدك على اتخاذ القرار بثقة.',
@@ -133,7 +125,6 @@ window.GMT_I18N = {
     'det.r3.l3': 'صيانة وقائية وتحديثات منتظمة تضمن استقرار التشغيل طوال العام',
     'det.r3.btn': 'اطلب خطة استضافة وصيانة',
 
-    /* Home - Marketing & Ads Gallery */
     'mkt.kicker': 'التسويق الرقمي وتحليل الأداء',
     'mkt.title': 'حضور رقمي مدعوم بقراءة النتائج وحملات مدروسة',
     'mkt.desc': 'لا يتوقف دورنا عند تسليم الموقع، بل نساعدك في بناء حملات إعلانية وتهيئة محركات البحث ومراقبة مؤشرات الأداء لتحويل الزيارات إلى فرص بيع حقيقية ومستقرة دون هدر في الميزانية. ونقرأ نتائج كل حملة بالأرقام، فنوقف ما لا يعمل ونطوّر ما ينجح، ونعرض عليك تقريراً مبسطاً يوضح أين ذهبت الميزانية وماذا حققت.',
@@ -142,7 +133,6 @@ window.GMT_I18N = {
     'mkt.g3': 'تحسين الظهور والوصول المستمر',
     'mkt.g4': 'تقارير متابعة واضحة للنتائج',
 
-    /* Home - Quality & Security Standards */
     'std.kicker': 'معايير الجودة والأداء',
     'std.title': 'كيف نضمن سرعة الموقع وأمان بياناتك من اليوم الأول',
     'std.desc': 'كل سطر برمجي نكتبه يخضع لمعايير صارمة في السرعة، التهيئة لمحركات البحث، والأمان، لأن الموقع البطيء أو غير المنظم يفقد الزوار قبل أن يقرأوا خدماتك. ونختبر الصفحات على أجهزة ومتصفحات مختلفة قبل التسليم، ونضبط الصور والخطوط والملفات حتى يفتح موقعك بسرعة حتى مع ضعف الاتصال.',
@@ -153,7 +143,6 @@ window.GMT_I18N = {
     'std.c3.t': 'توافق ثنائي اللغة بدون أخطاء اتجاه',
     'std.c3.d': 'ندعم العربية RTL والإنجليزية LTR بخصائص CSS منطقية تحفظ تناسق الجداول والنماذج والأزرار في الاتجاهين.',
 
-    /* Home - Portfolio Samples */
     'wrk.kicker': 'نماذج من الشغل',
     'wrk.title': 'مشاريع وحلول مصممة لتعمل بكفاءة يومية',
     'wrk.desc': 'مختارات من النماذج الفعلية التي تغطي التجارة الإلكترونية، الأنظمة الإدارية، مواقع الشركات، وتطبيقات الموبايل. تعكس هذه النماذج طريقة تفكيرنا: واجهة واضحة، ووظائف تخدم الهدف، وتفاصيل تقنية محسوبة. افتح أي مشروع لتعرف المشكلة التي حلّها والخدمات التي استُخدمت فيه.',
@@ -177,7 +166,6 @@ window.GMT_I18N = {
     'wrk.p6.d': 'استعراض احترافي للمشروعات والتفاصيل الفنية مع نماذج تواصل مباشرة للمشترين.',
     'wrk.btn': 'استعرض جميع الأعمال والتفاصيل',
 
-    /* Home - FAQ */
     'faq.kicker': 'الأسئلة الشائعة',
     'faq.title': 'إجابات واضحة تهمك قبل بدء المشروع',
     'faq.desc': 'نوضح لك تفاصيل مدة التنفيذ، التعاقد، الملكية، الصيانة، والظهور على محركات البحث بشفافية كاملة.',
@@ -194,12 +182,10 @@ window.GMT_I18N = {
     'faq.q6': 'هل يمكن تعديل الموقع أو إضافة خصائص بعد التسليم؟',
     'faq.a6': 'بالتأكيد. نعتمد كوداً نظيفاً ولوحة تحكم واضحة تتيح لك تعديل النصوص والصور بسهولة، كما يمكننا لاحقاً إضافة أقسام أو ربط أنظمة جديدة مع توسع نشاطك.',
 
-    /* CTA Banner */
     'cta.title': 'جاهز لبناء موقع أو نظام يعمل لصالح شركتك؟',
     'cta.desc': 'تواصل معنا الآن لمناقشة تفاصيل مشروعك والحصول على تصور واضح وخطة تنفيذ محددة تناسب نشاطك وأهدافك. نستمع إلى فكرتك أولاً، ثم نقترح الصفحات والوظائف المناسبة، ونعرض عليك جدولاً زمنياً وتكلفة مكتوبة قبل أن تبدأ أي خطوة.',
     'cta.btn': 'اطلب عرض سعر الآن',
 
-    /* About Page */
     'about.titleTag': 'من نحن | GMT Web للبرمجة والتسويق الرقمي في الجيزة',
     'about.hero.t': 'شريكك التقني في الجيزة لبناء حضور رقمي حقيقي',
     'about.hero.d': 'نعمل في GMT Web على تحويل احتياجات الشركات والمؤسسات إلى مواقع إلكترونية، متاجر، وأنظمة تشغيل موثوقة تدوم وتنمو مع أعمالك. ونؤمن أن الشراكة الجيدة تبدأ بالإنصات، لذلك نسمع منك قبل أن نقترح، ونشرح لك كل قرار تقني بلغة بسيطة.',
@@ -241,7 +227,6 @@ window.GMT_I18N = {
     'about.cta.t': 'هل تبحث عن فريق يبني مشروعك باحترافية والتزام؟',
     'about.cta.d': 'شاركنا فكرة مشروعك وسنقترح عليك البنية التقنية الأنسب لنشاطك ومراحل تنفيذها. نبدأ بمكالمة قصيرة نفهم فيها نشاطك وأهدافك، ثم نعرض عليك خطوات التنفيذ بوضوح قبل بدء أي عمل.',
 
-    /* Work Page */
     'work.titleTag': 'الأعمال | GMT Web — نماذج مواقع ومتاجر وأنظمة وتطبيقات',
     'work.hero.t': 'معرض أعمال وحلول رقمية متكاملة',
     'work.hero.d': 'استعرض مجموعة شاملة من نماذج المواقع، المتاجر الإلكترونية، الأنظمة الإدارية، تطبيقات الموبايل، وحملات التسويق الرقمي المصممة لخدمة قطاعات متعددة. ولكل نموذج صفحة تفاصيل تشرح فكرة المشروع والتحدي الذي واجهه والحل الذي نفذناه والخدمات المستخدمة، لتتصور بسهولة ما يمكن أن نبنيه لك.',
@@ -268,7 +253,6 @@ window.GMT_I18N = {
     'work.cta.t': 'هل لديك مشروع مشابه أو فكرة تريد تنفيذها؟',
     'work.cta.d': 'تواصل معنا لنناقش متطلبات مشروعك ونبني لك حلاً مخصصاً يناسب طبيعة عملك. أرسل لنا رابط مشروع يعجبك أو وصفاً مختصراً لفكرتك، وسنعود إليك بتصور مبدئي يوضح ما يمكن تنفيذه وكيف يخدم عملاءك.',
 
-    /* Vision Page */
     'vision.titleTag': 'رؤيتنا | GMT Web — الوضوح والجودة في بناء الحلول الرقمية',
     'vision.hero.t': 'تقنية واضحة تخدم العمل الحقيقي دون تعقيد',
     'vision.hero.d': 'نبني حلولاً رقمية تدوم وتنمو مع أصحاب الأعمال وتمنحهم السيطرة الكاملة على أدواتهم الرقمية. ونرى أن التقنية تنجح حين يفهمها فريقك ويستخدمها يومياً دون الحاجة إلى خبير في كل مرة.',
@@ -308,7 +292,6 @@ window.GMT_I18N = {
     'vision.cta.t': 'لنبدأ في بناء مشروعك القادم برؤية واضحة',
     'vision.cta.d': 'احجز استشارة مبدئية لمناقشة أهدافك واختيار الحل الأنسب لنشاطك. شاركنا هدفك الرقمي للفترة القادمة، ونحوله معاً إلى خطة عملية تبدأ بما يحقق أسرع أثر لنشاطك.',
 
-    /* Contact Page */
     'contact.titleTag': 'تواصل معنا | GMT Web — اطلب عرض سعر لمشروعك',
     'contact.hero.t': 'اطلب عرض سعر لمشروعك',
     'contact.hero.d': 'املأ البيانات التالية لإرسال تفاصيل مشروعك مباشرة عبر الواتساب، أو تواصل معنا عبر قنواتنا الرسمية في الجيزة لمناقشة متطلباتك. وكلما كانت التفاصيل أوضح كان عرض السعر أدق، فلا تتردد في ذكر نوع نشاطك وهدفك من المشروع وموعد الإطلاق المتوقع.',
@@ -353,7 +336,6 @@ window.GMT_I18N = {
     'contact.prep.c3.t': 'الربط مع أدوات حالية',
     'contact.prep.c3.d': 'أخبرنا إن كان لديك نظام محاسبة أو شحن أو بوابة دفع ترغب في ربطها بالمشروع.',
 
-    /* Home: Hero Chips + New Sections */
     'hero.chip1': 'تم استلام الطلب',
     'hero.chip2': 'ظهور أفضل في البحث',
     'hero.chip3': 'تقرير اليوم جاهز',
@@ -381,7 +363,6 @@ window.GMT_I18N = {
     'path.p3.d': 'تحسين السرعة والبنية التقنية لظهور أفضل في البحث.',
     'path.p3.c': 'حسّن موقعك',
 
-    /* NX Editorial Sections */
     'nx.ix.st.1.l': 'خدمات رقمية',
     'nx.ix.st.1.d': 'مواقع، متاجر، أنظمة، تطبيقات، استضافة وحملات إعلانية.',
     'nx.ix.st.2.l': 'مبادئ عمل ثابتة',
@@ -521,14 +502,12 @@ window.GMT_I18N = {
     'nx.cta.call': 'اتصل بنا الآن',
     'nx.cta.alt': 'فريق GMT Web يناقش مشروع عميل',
 
-    /* Voice Protocol */
     'voice.play': 'ترحيب صوتي',
     'voice.stop': 'إيقاف',
     'voice.ready': 'بروتوكول الصوت جاهز',
     'voice.speaking': 'جاري التشغيل...',
     'voice.tap': 'اضغط لتشغيل الترحيب',
 
-    /* Home: Interactive Scope Builder */
     'sc.kicker': 'صمّم خطتك الآن',
     'sc.title': 'مخطط المشروع التفاعلي — اختر احتياجك واطلع بالتصور',
     'sc.desc': 'بدلاً من التخمين، حدّد نوع المشروع والإضافات التي يحتاجها نشاطك الآن ليرتب لك المخطط التفاعلي التقنيات المناسبة ومراحل التنفيذ، ثم أرسل التصور بضغطة واحدة لواتساب.',
@@ -547,19 +526,16 @@ window.GMT_I18N = {
     'sc.phaseLbl': 'المخرجات وخطوات التنفيذ المتوقعة',
     'sc.sendBtn': 'أرسل هذا التصور عبر واتساب',
 
-    /* About: Interactive Tech Inspector */
     'tech.hint': 'اضغط على أي تقنية لاستعراض دورها ومتى نختارها لمشروعك',
     'tech.role': 'الدور داخل المشروع',
     'tech.when': 'متى نختارها لك؟',
     'tech.why': 'الفائدة المباشرة لشركتك',
 
-    /* Work: Modal Device Switcher */
     'work.dev.lbl': 'معاينة الشاشة:',
     'work.dev.desk': 'سطح المكتب',
     'work.dev.mob': 'الجوال',
     'work.m.impact': 'الأثر التشغيلي على النشاط',
 
-    /* Vision: Roadmap Stepper */
     'vis.rm.k': 'خارطة التطوير التدريجي',
     'vis.rm.t': 'كيف ينمو مشروعك الرقمي معنا على ثلاث مراحل',
     'vis.rm.d': 'لسنا من أنصار البدء بتعقيد زائد؛ نخطط معك لبناء أساس قوي ثم نربطه بأنظمة التشغيل وبعدها نوسّع قنوات النمو.',
@@ -570,7 +546,6 @@ window.GMT_I18N = {
     'vis.rm.s3.k': 'المرحلة الثالثة',
     'vis.rm.s3.t': 'التوسع وقراءة النتائج',
 
-    /* Contact: Quick Briefs & Copy */
     'ct.copy': 'نسخ',
     'ct.copied': 'تم النسخ!',
     'ct.qb.lbl': 'اختصر وقتك واختر نموذجاً جاهزاً:',
@@ -590,7 +565,6 @@ window.GMT_I18N = {
     'lang.btn': 'عربي',
     'lang.aria': 'Switch to Arabic',
 
-    /* Footer */
     'footer.desc': 'A software engineering and digital marketing company in Giza, building tailored websites, e-commerce stores, and business systems that help companies operate efficiently and grow sustainably.',
     'footer.services': 'Services',
     'footer.pages': 'Pages',
@@ -604,7 +578,6 @@ window.GMT_I18N = {
     'footer.addr': 'Giza - Administrative Tower 38',
     'footer.copy': 'All rights reserved to GMT Web',
 
-    /* Home - Hero & Dashboard UI */
     'home.titleTag': 'GMT Web | Web Development & Digital Systems in Giza, Egypt',
     'hero.titleHtml': 'Websites & Systems That <span class="accent-underline">Work</span> for Your Business',
     'hero.lead': 'At GMT Web, we design and engineer corporate websites, e-commerce platforms, and custom business management systems that organize your daily workflow and turn visitors into loyal clients with long-term clarity and reliability. We always begin by understanding your business and audience, then choose the right design and technology, and stay by your side after launch to make sure your site works and meets its goal.',
@@ -613,10 +586,10 @@ window.GMT_I18N = {
     'hero.t1': 'Deep Understanding of Your Business',
     'hero.t2': 'Full Ownership of Code & Accounts',
     'hero.t3': 'Continuous Post-Launch Support',
+    'hero.tax': 'Tax ID',
     'hero.ui.growth': 'Order Growth Index',
     'hero.ui.perf': 'Core Performance',
 
-    /* Infinite Glass Marquee */
     'mq.1': 'Enterprise Corporate Websites',
     'mq.2': 'High-Conversion E-Commerce',
     'mq.3': 'Custom ERP & CRM Systems',
@@ -626,7 +599,6 @@ window.GMT_I18N = {
     'mq.7': 'Cloud Hosting & Proactive Security',
     'mq.8': 'Native Bilingual RTL / LTR UX',
 
-    /* Home - Services */
     'srv.kicker': 'What We Offer',
     'srv.title': 'End-to-End Digital Solutions Built for Real Operations',
     'srv.desc': 'We cover your complete digital lifecycle—from the first impression on your website and seamless checkout or booking flows to internal management systems and data-driven digital marketing. Every service is delivered in coordination with the others, so you never juggle several vendors or repeat your story to each new team.',
@@ -644,7 +616,6 @@ window.GMT_I18N = {
     'srv.c6.d': 'Proactive monitoring, scheduled backups, and continuous security updates that keep your website and systems stable year-round.',
     'srv.more': 'Explore Examples',
 
-    /* Home - Sectors */
     'sec.kicker': 'Industries We Serve',
     'sec.title': 'Digital Solutions Tailored to Your Business Model',
     'sec.desc': 'Every sector has its own buying journey and operational workflow. We build each website and software system to remove friction for your specific customers and team. That is why a restaurant page differs from a clothing store, and a booking system differs from a company site, even when the idea looks similar from the outside.',
@@ -661,7 +632,6 @@ window.GMT_I18N = {
     'sec.s6.t': 'Distribution & Multi-Branch Firms',
     'sec.s6.d': 'Unified ERP and CRM platforms connecting branches, warehouses, and field reps with live executive reporting.',
 
-    /* Home - Why GMT */
     'why.kicker': 'Why GMT Web',
     'why.title': 'An Engineering Mindset Focused on Long-Term Reliability',
     'why.desc': 'We never start designing interfaces before understanding how your business operates, and we commit to delivering clean, maintainable technology that you fully own. That is why we document requirements in writing, show you each stage before approval, and hand over the project with all files and access, keeping the decisions in your hands.',
@@ -674,7 +644,6 @@ window.GMT_I18N = {
     'why.w4.t': 'Dedicated Post-Launch Support',
     'why.w4.d': 'We stay beside your team through launch and daily adoption, providing practical dashboard training and responsive technical support whenever you need preventive care or updates.',
 
-    /* Home - Process */
     'proc.kicker': 'How We Work',
     'proc.title': 'Clear Milestones from Discovery to Launch and Growth',
     'proc.desc': 'We follow a documented delivery pipeline that gives you full visibility at every stage and ensures the final product matches your exact agreement. At each stage your team knows what is done, what comes next and what we need from you, so the work keeps a clear rhythm from the first meeting to launch day.',
@@ -687,7 +656,6 @@ window.GMT_I18N = {
     'proc.s4.t': 'Launch & Follow-Up',
     'proc.s4.d': 'Deploying to your live server, handing over full access credentials, training your team, and providing ongoing technical monitoring.',
 
-    /* Home - Detailed Services */
     'det.kicker': 'Services in Detail',
     'det.title': 'Technical Infrastructure Designed for Every Stage of Growth',
     'det.desc': 'Every solution we build is engineered to act as a productive asset inside your company, connecting digital marketing, customer experience, and internal operations. An order travels from the site to your sales team and on to management with no manual copying, and the reports you get help you decide with confidence.',
@@ -712,7 +680,6 @@ window.GMT_I18N = {
     'det.r3.l3': 'Preventive maintenance and timely updates keeping operations smooth year-round',
     'det.r3.btn': 'Request a Maintenance Plan',
 
-    /* Home - Marketing & Ads Gallery */
     'mkt.kicker': 'Digital Marketing & Analytics',
     'mkt.title': 'Data-Driven Campaigns & Search Visibility That Perform',
     'mkt.desc': 'Our work goes beyond building the site—we help structure your digital campaigns, improve search engine discoverability, and track performance metrics to turn traffic into real inquiries without wasted spend. We read every campaign by the numbers, pause what does not work and scale what does, and give you a simple report showing where the budget went and what it achieved.',
@@ -721,7 +688,6 @@ window.GMT_I18N = {
     'mkt.g3': 'Sustained Search & Reach Growth',
     'mkt.g4': 'Transparent Results Reporting',
 
-    /* Home - Quality & Security Standards */
     'std.kicker': 'Quality & Performance Standards',
     'std.title': 'How We Guarantee Speed and Data Security from Day One',
     'std.desc': 'Every line of code we ship follows strict benchmarks for loading speed, search engine readability, and security—because a slow or cluttered site loses visitors before they read your offer. We test pages across devices and browsers before handover and tune images, fonts and files so your site opens quickly even on a weak connection.',
@@ -732,7 +698,6 @@ window.GMT_I18N = {
     'std.c3.t': 'True Bilingual RTL & LTR Parity',
     'std.c3.d': 'We engineer Arabic RTL and English LTR natively with logical CSS properties so tables, forms, and layouts remain crisp in both directions.',
 
-    /* Home - Portfolio Samples */
     'wrk.kicker': 'Selected Work',
     'wrk.title': 'Digital Projects Engineered for Daily Reliability',
     'wrk.desc': 'A curated look at websites, e-commerce stores, internal management platforms, and mobile apps designed for practical business results. These samples reflect how we think: a clear interface, features that serve the goal and carefully considered technical details. Open any project to see the problem it solved and the services behind it.',
@@ -756,7 +721,6 @@ window.GMT_I18N = {
     'wrk.p6.d': 'Clear visual presentation of projects and specifications with direct buyer inquiry forms.',
     'wrk.btn': 'View All Projects & Case Details',
 
-    /* Home - FAQ */
     'faq.kicker': 'FAQ',
     'faq.title': 'Clear Answers Before You Start Your Project',
     'faq.desc': 'Everything you need to know about project timelines, milestones, full ownership, maintenance, and search visibility.',
@@ -773,12 +737,10 @@ window.GMT_I18N = {
     'faq.q6': 'Can we update content or add features later?',
     'faq.a6': 'Definitely. We use clean modular code and an intuitive control panel so you can update text and visuals easily, and we can expand the system anytime as your business grows.',
 
-    /* CTA Banner */
     'cta.title': 'Ready to Build a Website or System That Works for You?',
     'cta.desc': 'Reach out today to discuss your project requirements and get a clear technical roadmap tailored to your business goals. We listen to your idea first, then propose the right pages and features, and show you a timeline and a written cost before any step begins.',
     'cta.btn': 'Request a Quote Now',
 
-    /* About Page */
     'about.titleTag': 'About Us | GMT Web — Software & Digital Marketing in Giza',
     'about.hero.t': 'Your Technical Partner in Giza for Real Digital Growth',
     'about.hero.d': 'At GMT Web, we turn business needs into reliable websites, online stores, and operational systems built to last and scale. We believe a good partnership starts with listening, so we hear from you before we propose anything and explain every technical decision in plain language.',
@@ -820,7 +782,6 @@ window.GMT_I18N = {
     'about.cta.t': 'Looking for a Dedicated Team to Build Your Next Project?',
     'about.cta.d': 'Share your goals with us and we will propose the right technical architecture and delivery plan. We start with a short call to understand your business and goals, then show you the build steps clearly before any work begins.',
 
-    /* Work Page */
     'work.titleTag': 'Our Work | GMT Web — Websites, Stores, Systems & Apps',
     'work.hero.t': 'Comprehensive Portfolio of Digital Solutions',
     'work.hero.d': 'Browse our full collection of corporate websites, e-commerce platforms, custom management systems, mobile apps, and digital campaign analytics engineered for diverse industries. Each sample opens to details covering the idea, the challenge, the solution we built and the services used, so you can easily picture what we could build for you.',
@@ -847,7 +808,6 @@ window.GMT_I18N = {
     'work.cta.t': 'Have a Similar Project or Custom Idea in Mind?',
     'work.cta.d': 'Get in touch to discuss your requirements and let us engineer a tailored solution for your business. Send us a link to a project you like or a short description of your idea, and we will return with an initial outline of what can be built and how it serves your customers.',
 
-    /* Vision Page */
     'vision.titleTag': 'Our Vision | GMT Web — Clarity & Quality in Digital Engineering',
     'vision.hero.t': 'Clear Technology Serving Real Business Without Complexity',
     'vision.hero.d': 'We engineer digital solutions that endure, scale alongside business owners, and keep them in full control. We see technology as successful when your team understands it and uses it daily without needing an expert each time.',
@@ -887,7 +847,6 @@ window.GMT_I18N = {
     'vision.cta.t': 'Start Your Next Project with a Clear Roadmap',
     'vision.cta.d': 'Book an initial consultation to review your goals and select the best solution. Share your digital goal for the coming period and we will turn it into a practical plan that starts with whatever brings your business the fastest impact.',
 
-    /* Contact Page */
     'contact.titleTag': 'Contact Us | GMT Web — Request a Project Quote',
     'contact.hero.t': 'Request a Quote for Your Project',
     'contact.hero.d': 'Fill out the form below to send your project brief directly via WhatsApp, or reach us through our official channels in Giza to discuss your needs. The clearer the details, the more accurate the quote, so feel free to mention your business type, the goal of the project and your expected launch date.',
@@ -932,7 +891,6 @@ window.GMT_I18N = {
     'contact.prep.c3.t': 'Existing Tools & Integrations',
     'contact.prep.c3.d': 'Mention any accounting software, shipping carrier, or payment gateway you plan to connect.',
 
-    /* Home: Hero Chips + New Sections */
     'hero.chip1': 'Order received',
     'hero.chip2': 'Better search visibility',
     'hero.chip3': 'Today’s report is ready',
@@ -960,7 +918,6 @@ window.GMT_I18N = {
     'path.p3.d': 'Speed and technical fixes for better search visibility.',
     'path.p3.c': 'Improve your site',
 
-    /* NX Editorial Sections */
     'nx.ix.st.1.l': 'Digital services',
     'nx.ix.st.1.d': 'Websites, stores, systems, apps, hosting and ad campaigns.',
     'nx.ix.st.2.l': 'Fixed working principles',
@@ -1100,14 +1057,12 @@ window.GMT_I18N = {
     'nx.cta.call': 'Call us now',
     'nx.cta.alt': 'The GMT Web team discussing a client project',
 
-    /* Voice Protocol */
     'voice.play': 'Voice Intro',
     'voice.stop': 'Stop',
     'voice.ready': 'Voice Protocol Ready',
     'voice.speaking': 'Speaking...',
     'voice.tap': 'Tap for Voice Intro',
 
-    /* Home: Interactive Scope Builder */
     'sc.kicker': 'Plan Your Build',
     'sc.title': 'Interactive Project Blueprint — Pick Your Scope & Preview the Plan',
     'sc.desc': 'Instead of guessing where to begin, pick your core project type and features below to generate a tailored tech stack and milestone blueprint, then send it directly to WhatsApp.',
@@ -1126,19 +1081,16 @@ window.GMT_I18N = {
     'sc.phaseLbl': 'Expected Deliverables & Execution Plan',
     'sc.sendBtn': 'Send This Blueprint via WhatsApp',
 
-    /* About: Interactive Tech Inspector */
     'tech.hint': 'Click any technology to inspect its role and when we recommend it',
     'tech.role': 'Role in Your Project',
     'tech.when': 'When We Recommend It',
     'tech.why': 'Direct Business Benefit',
 
-    /* Work: Modal Device Switcher */
     'work.dev.lbl': 'Screen Preview:',
     'work.dev.desk': 'Desktop',
     'work.dev.mob': 'Mobile',
     'work.m.impact': 'Expected Operational Impact',
 
-    /* Vision: Roadmap Stepper */
     'vis.rm.k': 'Phased Growth Roadmap',
     'vis.rm.t': 'How Your Digital Infrastructure Scales in Three Stages',
     'vis.rm.d': 'We avoid unnecessary early complexity—we lay a fast foundation first, automate internal operations next, and scale acquisition with clear data.',
@@ -1149,7 +1101,6 @@ window.GMT_I18N = {
     'vis.rm.s3.k': 'Phase Three',
     'vis.rm.s3.t': 'Scale & Performance Optimization',
 
-    /* Contact: Quick Briefs & Copy */
     'ct.copy': 'Copy',
     'ct.copied': 'Copied!',
     'ct.qb.lbl': 'Save time — pick a starter brief:',

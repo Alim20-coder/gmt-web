@@ -1,4 +1,3 @@
-// js/main.js — GMT Web Interactive Core & 3D Parallax Engine
 const LANG_KEY = 'gmt_lang';
 const getCurrentLang = () => localStorage.getItem(LANG_KEY) || 'ar';
 
@@ -9,7 +8,6 @@ const refreshDynamicModules = () => {
   if (typeof window.gmtRefreshVoiceUI === 'function') window.gmtRefreshVoiceUI();
 };
 
-/* === Language Switcher (AR / EN) === */
 const applyLanguage = (lang) => {
   const dict = window.GMT_I18N && window.GMT_I18N[lang];
   if (!dict) return;
@@ -65,7 +63,6 @@ const applyLanguage = (lang) => {
     if (desc) desc.textContent = card.dataset[`short${suffix}`] || '';
   });
 
-  // Reset default 3D resting angle for RTL vs LTR on Hero Stage
   const heroStage = document.querySelector('.hx-stage');
   if (heroStage && !heroStage.matches(':hover')) {
     heroStage.style.setProperty('--tilt-x', '0deg');
@@ -75,7 +72,6 @@ const applyLanguage = (lang) => {
   refreshDynamicModules();
 };
 
-/* === Scroll Progress & Floating Glass Capsule Header State === */
 const scrollProgressBar = document.createElement('div');
 scrollProgressBar.className = 'scroll-progress';
 scrollProgressBar.setAttribute('aria-hidden', 'true');
@@ -91,7 +87,6 @@ const onScroll = () => {
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
-/* === Side Slide-Over Navigation Drawer === */
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileDrawer = document.querySelector('.mobile-drawer');
 const drawerClose = document.querySelector('.drawer-close');
@@ -123,7 +118,6 @@ if (menuToggle && mobileDrawer) {
   });
 }
 
-/* === Scroll Reveal === */
 const revealEls = document.querySelectorAll('.reveal');
 if (revealEls.length) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -147,7 +141,6 @@ if (revealEls.length) {
   }
 }
 
-/* === Interactive Spotlight Card Glow & 3D Hero Parallax Tilt === */
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const spotlightCards = document.querySelectorAll(
     '.card, .glass-card, .why-card, .step-card, .project-card, .detail-row, .nx-tile, .hx-path, .nx-stat, .nx-step'
@@ -179,7 +172,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 }
 
-/* === Home Portfolio Preview Cards Navigation === */
 document.querySelectorAll('.project-card:not([data-title-ar])').forEach((card) => {
   if (card.querySelector('a, button')) return;
   card.classList.add('is-clickable');
@@ -195,7 +187,6 @@ document.querySelectorAll('.project-card:not([data-title-ar])').forEach((card) =
   });
 });
 
-/* === FAQ Accordion === */
 const faqItems = document.querySelectorAll('.faq-item');
 faqItems.forEach((item) => {
   const trigger = item.querySelector('.faq-trigger');
@@ -214,13 +205,22 @@ faqItems.forEach((item) => {
   });
 });
 
-/* === English Voice Welcome (Audio File + SpeechSynthesis Fallback) — speaks English on both the Arabic and English pages === */
 (() => {
-  const VOICE_SCRIPT = 'Welcome to GMT Web for software engineering and digital marketing in Giza. We design corporate websites, online stores, and custom systems that work for your business.';
-  const AUDIO_FILE = 'assets/welcome-en.mp3';
+  const VOICE = {
+    ar: {
+      file: 'assets/welcome-ar.mp3',
+      text: 'أهلاً بكم في GMT Web للبرمجة والتسويق الرقمي في الجيزة. نقوم بتصميم مواقع الشركات، والمتاجر الإلكترونية، والأنظمة المخصصة التي تعمل لصالح أعمالكم.'
+    },
+    en: {
+      file: 'assets/welcome-en.mp3',
+      text: 'Welcome to GMT Web for software engineering and digital marketing in Giza. We design corporate websites, online stores, and custom systems that work for your business.'
+    }
+  };
 
   const MUTE_KEY = 'gmt_voice_muted';
-  const PLAYED_KEY = 'gmt_voice_played'; // per browser tab session: welcome plays once, not on every page
+  const PLAYED_KEY = 'gmt_voice_played_';
+  const voiceLangNow = () => (getCurrentLang() === 'en' ? 'en' : 'ar');
+  let voiceLang = voiceLangNow();
   let isSpeaking = false;
   let waitingGesture = false;
   let activeAudio = null;
@@ -229,14 +229,13 @@ faqItems.forEach((item) => {
 
   const caption = document.createElement('div');
   caption.id = 'voiceCaption';
-  caption.className = 'voice-caption bidi-plain';
-  caption.setAttribute('lang', 'en');
+  caption.className = 'voice-caption';
   caption.setAttribute('aria-live', 'polite');
 
   const dock = document.createElement('aside');
   dock.id = 'voiceDock';
   dock.className = 'voice-dock';
-  dock.setAttribute('aria-label', 'Voice Welcome Protocol');
+  dock.setAttribute('aria-label', 'Voice Welcome');
   dock.innerHTML = `
     <button type="button" class="voice-play" id="voicePlayBtn">
       <span class="voice-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
@@ -255,19 +254,20 @@ faqItems.forEach((item) => {
   const statusEl = document.getElementById('voiceStatus');
   const hideBtn = document.getElementById('voiceHideBtn');
 
-  const hasPlayed = () => {
-    try { return sessionStorage.getItem(PLAYED_KEY) === '1'; } catch (_) { return false; }
+  const hasPlayed = (lang) => {
+    try { return sessionStorage.getItem(PLAYED_KEY + lang) === '1'; } catch (_) { return false; }
   };
 
-  const markPlayed = () => {
-    try { sessionStorage.setItem(PLAYED_KEY, '1'); } catch (_) { /* storage unavailable */ }
+  const markPlayed = (lang) => {
+    try { sessionStorage.setItem(PLAYED_KEY + lang, '1'); } catch (_) {  }
   };
 
-  const showCaption = (text, ms = 6500) => {
+  const showCaption = (lang) => {
     clearTimeout(captionTimer);
-    caption.textContent = text;
+    caption.lang = lang;
+    caption.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    caption.textContent = VOICE[lang].text;
     caption.classList.add('show');
-    if (ms > 0) captionTimer = setTimeout(() => caption.classList.remove('show'), ms);
   };
 
   const hideCaption = () => {
@@ -275,9 +275,8 @@ faqItems.forEach((item) => {
     caption.classList.remove('show');
   };
 
-  // Labels follow the site language; the spoken welcome is always English.
   const updateVoiceUI = () => {
-    const dict = (window.GMT_I18N && window.GMT_I18N[getCurrentLang()]) || {};
+    const dict = (window.GMT_I18N && window.GMT_I18N[voiceLangNow()]) || {};
     dock.classList.toggle('is-speaking', isSpeaking);
     if (playLabel) playLabel.textContent = isSpeaking ? (dict['voice.stop'] || 'إيقاف') : (dict['voice.play'] || 'ترحيب صوتي');
     if (statusEl) {
@@ -288,66 +287,15 @@ faqItems.forEach((item) => {
           : (dict['voice.ready'] || 'بروتوكول الصوت جاهز');
     }
   };
-  window.gmtRefreshVoiceUI = updateVoiceUI;
 
   const stopVoice = () => {
     if (activeAudio) {
       activeAudio.pause();
-      activeAudio.currentTime = 0;
       activeAudio = null;
     }
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     isSpeaking = false;
     hideCaption();
     updateVoiceUI();
-  };
-
-  // Optional pre-recorded file. A missing file fails almost instantly; the long timeout only protects slow hosting.
-  const tryAudioFile = () => new Promise((resolve) => {
-    const audio = new Audio();
-    audio.preload = 'auto';
-    let settled = false;
-    const done = (ok) => {
-      if (settled) return;
-      settled = true;
-      resolve(ok ? audio : null);
-    };
-    audio.addEventListener('canplay', () => done(true), { once: true });
-    audio.addEventListener('error', () => done(false), { once: true });
-    setTimeout(() => done(false), 4000);
-    audio.src = AUDIO_FILE;
-    audio.load();
-  });
-
-  const waitForVoices = () => new Promise((resolve) => {
-    if (!('speechSynthesis' in window)) { resolve([]); return; }
-    const hasEnglish = (list) => list.some((v) => (v.lang || '').toLowerCase().startsWith('en'));
-    const current = window.speechSynthesis.getVoices();
-    if (hasEnglish(current)) {
-      resolve(current);
-      return;
-    }
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      window.speechSynthesis.removeEventListener('voiceschanged', onVoices);
-      resolve(window.speechSynthesis.getVoices());
-    };
-    const onVoices = () => {
-      if (hasEnglish(window.speechSynthesis.getVoices())) finish();
-    };
-    window.speechSynthesis.addEventListener('voiceschanged', onVoices);
-    setTimeout(finish, 1100);
-  });
-
-  const pickVoice = (voices) => {
-    const candidates = voices.filter((v) => (v.lang || '').toLowerCase().startsWith('en'));
-    if (!candidates.length) return null;
-    return candidates.find((v) => /natural|online/i.test(v.name || '') && /en[-_](us|gb)/i.test(v.lang || ''))
-      || candidates.find((v) => /natural|google|online/i.test(v.name || ''))
-      || candidates.find((v) => /en[-_]us/i.test(v.lang || ''))
-      || candidates[0];
   };
 
   const clearGestureWait = () => {
@@ -358,85 +306,62 @@ faqItems.forEach((item) => {
     waitingGesture = false;
   };
 
-  // Browsers block sound before the first tap/key; wait for it once, then play.
   const attachGestureAutoResume = () => {
     if (gestureCleanup) return;
     waitingGesture = true;
-    isSpeaking = false;
     updateVoiceUI();
     const resumeOnGesture = (e) => {
-      if (e.target && e.target.closest && e.target.closest('.lang-toggle, .voice-dock')) return;
-      if (dock.style.display === 'none' || localStorage.getItem(MUTE_KEY)) return;
-      playVoice(false);
+      if (e.target && e.target.closest && e.target.closest('.lang-toggle, .voice-dock, a[href]')) return;
+      if (localStorage.getItem(MUTE_KEY)) return;
+      playVoice(true);
     };
-    const events = ['pointerdown', 'keydown'];
+    const events = ['click', 'touchend', 'keydown'];
     events.forEach((ev) => document.addEventListener(ev, resumeOnGesture));
     gestureCleanup = () => events.forEach((ev) => document.removeEventListener(ev, resumeOnGesture));
   };
 
-  const playVoice = async (isAuto = false) => {
+  const playVoice = (isAuto = false) => {
     clearGestureWait();
     stopVoice();
 
+    const lang = voiceLangNow();
+    const audio = new Audio(VOICE[lang].file);
+    activeAudio = audio;
+
     const finish = () => {
-      isSpeaking = false;
+      if (activeAudio !== audio) return;
       activeAudio = null;
+      isSpeaking = false;
       updateVoiceUI();
-      setTimeout(() => { if (!isSpeaking) hideCaption(); }, 1800);
+      captionTimer = setTimeout(hideCaption, 1800);
     };
+    audio.onended = finish;
+    audio.onerror = finish;
 
-    const audio = await tryAudioFile();
-    if (audio) {
-      activeAudio = audio;
-      audio.onended = finish;
-      audio.onerror = finish;
-      try {
-        await audio.play();
-        markPlayed();
-        isSpeaking = true;
-        showCaption(VOICE_SCRIPT, 0);
-        updateVoiceUI();
-        return;
-      } catch (_) {
-        activeAudio = null;
-        if (isAuto) {
-          attachGestureAutoResume();
-          return;
-        }
-      }
-    }
-
-    if (!('speechSynthesis' in window)) {
-      finish();
-      return;
-    }
-
-    const voices = await waitForVoices();
-    const matchedVoice = pickVoice(voices);
-
-    let started = false;
-    const u = new SpeechSynthesisUtterance(VOICE_SCRIPT);
-    u.lang = (matchedVoice && matchedVoice.lang) || 'en-US';
-    u.rate = 0.97;
-    if (matchedVoice) u.voice = matchedVoice;
-
-    u.onstart = () => {
-      started = true;
-      markPlayed();
-      waitingGesture = false;
+    audio.play().then(() => {
+      if (activeAudio !== audio) return;
+      markPlayed(lang);
       isSpeaking = true;
-      showCaption(VOICE_SCRIPT, 0);
+      showCaption(lang);
       updateVoiceUI();
-    };
-    u.onerror = () => finish();
-    u.onend = () => finish();
-    window.speechSynthesis.speak(u);
+    }).catch((err) => {
+      if (activeAudio !== audio) return;
+      activeAudio = null;
+      if (isAuto && err && err.name === 'NotAllowedError') attachGestureAutoResume();
+      else updateVoiceUI();
+    });
+  };
 
-    if (isAuto) {
-      setTimeout(() => {
-        if (!started && !window.speechSynthesis.speaking) attachGestureAutoResume();
-      }, 550);
+  window.gmtRefreshVoiceUI = () => {
+    const lang = voiceLangNow();
+    if (lang !== voiceLang) {
+      voiceLang = lang;
+      const wasActive = isSpeaking || waitingGesture || activeAudio !== null;
+      clearGestureWait();
+      stopVoice();
+      if (!localStorage.getItem(MUTE_KEY) && (wasActive || !hasPlayed(lang))) playVoice(true);
     }
+    updateVoiceUI();
   };
 
   playBtn.addEventListener('click', () => {
@@ -453,12 +378,11 @@ faqItems.forEach((item) => {
   });
 
   updateVoiceUI();
-  if (!localStorage.getItem(MUTE_KEY) && !hasPlayed()) {
+  if (!localStorage.getItem(MUTE_KEY) && !hasPlayed(voiceLang)) {
     window.addEventListener('load', () => setTimeout(() => playVoice(true), 350));
   }
 })();
 
-/* === Home: Interactive Project Scope Builder === */
 const scopeBuilder = document.getElementById('scopeBuilder');
 if (scopeBuilder) {
   const typeBtns = scopeBuilder.querySelectorAll('[data-scope-type]');
@@ -558,7 +482,6 @@ if (scopeBuilder) {
   });
 }
 
-/* === About: Interactive Tech Stack Inspector === */
 const techInspector = document.getElementById('techInspector');
 const techBtns = document.querySelectorAll('.tech-chip[data-tech]');
 if (techInspector && techBtns.length) {
@@ -621,7 +544,6 @@ if (techInspector && techBtns.length) {
   });
 }
 
-/* === Work: Project Modal + Device Switcher + Focus Restoration === */
 const modalBackdrop = document.getElementById('projectModal');
 if (modalBackdrop) {
   const modalTitle = modalBackdrop.querySelector('[data-modal-title]');
@@ -702,7 +624,6 @@ if (modalBackdrop) {
   });
 }
 
-/* === Vision: Interactive Growth Roadmap Stepper === */
 const roadmapSection = document.getElementById('roadmapSection');
 if (roadmapSection) {
   const tabs = roadmapSection.querySelectorAll('.roadmap-tab');
@@ -758,7 +679,6 @@ if (roadmapSection) {
   });
 }
 
-/* === Contact: Quick Briefs, One-Click Copy Toast & WhatsApp Submit === */
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   const serviceSelect = document.getElementById('serviceType');
@@ -844,7 +764,6 @@ if (contactForm) {
   });
 }
 
-/* === Count-Up Numbers === */
 document.querySelectorAll('.nx-num').forEach((el) => {
   const to = Number(el.dataset.to) || 0;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
@@ -863,7 +782,6 @@ document.querySelectorAll('.nx-num').forEach((el) => {
   }, { threshold: 0.4 }).observe(el);
 });
 
-/* === Init Language & Smooth Animated Switcher === */
 applyLanguage(getCurrentLang());
 
 let isLangSwitching = false;

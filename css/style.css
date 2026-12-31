@@ -1,5 +1,3 @@
-/* css/style.css — GMT Web | Ultra-Luxury Bento, Aurora & Sky Glass Edition */
-
 @property --beam-angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -9,7 +7,6 @@
 :root {
   color-scheme: dark;
 
-  /* Core Midnight & Obsidian Navy Surfaces */
   --bg: #040914;
   --surface: #071022;
   --navy-deep: #02060F;
@@ -18,7 +15,6 @@
   --card: #0B1832;
   --card-hover: #112449;
 
-  /* Luminous Sky Blue ("لبني") & Ice Cyan Accent System */
   --sky: #38BDF8;
   --sky-hover: #0EA5E9;
   --sky-bright: #7DD3FC;
@@ -27,7 +23,6 @@
   --sky-soft: rgba(56, 189, 248, 0.14);
   --sky-glow: rgba(56, 189, 248, 0.38);
 
-  /* Seamless Variable Mapping */
   --blue: var(--sky);
   --blue-hover: var(--sky-hover);
   --blue-soft: var(--sky-soft);
@@ -35,7 +30,6 @@
   --orange-hover: var(--sky-hover);
   --amber: var(--sky-bright);
 
-  /* Typography & Glass Borders */
   --white: #FFFFFF;
   --text: #F0F6FF;
   --text-muted: #B2C5E2;
@@ -45,7 +39,6 @@
   --border-dark: rgba(125, 211, 252, 0.19);
   --border-strong: rgba(56, 189, 248, 0.52);
 
-  /* Multi-Layered Glass Elevation */
   --shadow:
     0 22px 52px -16px rgba(0, 0, 0, 0.68),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
@@ -54,7 +47,6 @@
     0 0 28px -8px rgba(56, 189, 248, 0.22),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
 
-  /* Radii & Spacing */
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 26px;
@@ -68,7 +60,6 @@
   --sp-8: 64px;
   --sp-12: 100px;
 
-  /* Typography & Physics */
   --font-heading: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -81,7 +72,6 @@ html[lang="en"] {
   --font-body: 'Inter', sans-serif;
 }
 
-/* === Reset, Scrollbar & Selection === */
 *,
 *::before,
 *::after {
@@ -139,7 +129,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle Matte Velvet Noise Grain Overlay */
 body::before {
   content: '';
   position: fixed;
@@ -181,7 +170,6 @@ ul {
   unicode-bidi: plaintext;
 }
 
-/* === Accessibility & Focus === */
 .skip-link {
   position: fixed;
   inset-block-start: -110px;
@@ -204,7 +192,6 @@ ul {
   outline-offset: 3px;
 }
 
-/* === Metallic Ice-to-Sky Editorial Typography === */
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   font-weight: 800;
@@ -231,7 +218,6 @@ h3 {
   font-size: clamp(1.18rem, 1.65vw, 1.4rem);
 }
 
-/* Metallic Ice Sheen on Major Display Titles */
 .page-hero h1,
 .section-head h2,
 .nx-text h2,
@@ -248,7 +234,6 @@ p {
   text-align: start;
 }
 
-/* === Layout, Glowing Horizon Arcs & Surfaces === */
 .container {
   width: 100%;
   max-width: 1280px;
@@ -284,7 +269,6 @@ p {
   color: var(--text);
 }
 
-/* Razor-Sharp Glowing Horizon Arc Beam */
 .bg-navy::before,
 .nx-stats::before,
 .nx-sec.alt::before,
@@ -299,7 +283,6 @@ p {
   pointer-events: none;
 }
 
-/* === Background Image Sections === */
 .section-bg-img,
 .page-hero.hero-bg-img,
 .hero.hero-bg-img {
@@ -356,7 +339,6 @@ p {
 .bg-img-contact { background-image: url("p%20(5).jpg"); }
 .bg-img-cta { background-image: url("p%20(10).jpg"); }
 
-/* === Grids === */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -375,7 +357,6 @@ p {
   gap: var(--sp-3);
 }
 
-/* === Section Header & Glass Pill Kickers === */
 .section-head {
   margin-block-end: var(--sp-6);
   text-align: start;
@@ -425,7 +406,6 @@ p {
   color: var(--text-on-dark-muted);
 }
 
-/* === Buttons (Luminous Sky Capsule & Glass Shimmer) === */
 .btn {
   position: relative;
   overflow: hidden;
@@ -525,12 +505,10 @@ p {
   box-shadow: 0 14px 30px -8px rgba(56, 189, 248, 0.48);
 }
 
-/* === Directional Arrow Mirroring === */
 [dir="ltr"] .arrow-dir {
   transform: scaleX(-1);
 }
 
-/* === Icons & Glass Icon Cubes === */
 .icon {
   width: 24px;
   height: 24px;
@@ -559,7 +537,6 @@ p {
   transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-move), box-shadow var(--t-fast);
 }
 
-/* === Logo Flush to Border (Header, Drawer & Footer) === */
 .logo-card {
   padding: 0;
   overflow: hidden;
@@ -624,7 +601,6 @@ p {
   }
 }
 
-/* === Smooth Language Switch Animation === */
 .lang-toggle svg {
   transition: transform 0.52s var(--ease);
 }
@@ -677,7 +653,6 @@ html.lang-anim-out .mobile-drawer.open {
 }
 
 
-/* === Sticky Header (stays pinned while scrolling) === */
 .site-header {
   position: fixed;
   top: 14px;
@@ -802,7 +777,6 @@ html.lang-anim-out .mobile-drawer.open {
   border-color: var(--sky-bright);
 }
 
-/* === Side Slide-Over Mobile Drawer === */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -928,7 +902,6 @@ html.lang-anim-out .mobile-drawer.open {
   color: var(--sky-bright);
 }
 
-/* === Hero Section, Aurora Mesh Beams & Living 3D Dashboard === */
 .hero {
   background-color: var(--navy);
   color: var(--white);
@@ -956,7 +929,6 @@ html.lang-anim-out .mobile-drawer.open {
   mask-image: radial-gradient(ellipse at 38% 42%, #000 18%, transparent 74%);
 }
 
-/* Animated Aurora Light Ribbons */
 .hx-orb {
   position: absolute;
   border-radius: 50%;
@@ -999,6 +971,43 @@ html.lang-anim-out .mobile-drawer.open {
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
   gap: var(--sp-6);
+}
+
+.tax-plate {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin-block-end: var(--sp-3);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #F0F9FF;
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.18), 0 18px 38px -14px rgba(0, 0, 0, 0.75);
+}
+
+.tax-plate-label {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  padding: 10px 18px;
+  background: #0369A1;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.tax-plate-num {
+  flex: 1 0 auto;
+  padding: 8px 20px;
+  color: var(--bg);
+  font-family: 'Plus Jakarta Sans', var(--font-body);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  user-select: all;
 }
 
 .hero-title {
@@ -1078,7 +1087,6 @@ html.lang-anim-out .mobile-drawer.open {
   box-shadow: 0 0 10px var(--sky);
 }
 
-/* 3D Interactive Command Center Stage */
 .hx-stage {
   position: relative;
   perspective: 1500px;
@@ -1306,7 +1314,6 @@ html.lang-anim-out .mobile-drawer.open {
   color: var(--sky-ice);
 }
 
-/* Fallback & Complementary UI Lines / Bars */
 .ui-line {
   height: 8px;
   border-radius: 6px;
@@ -1383,7 +1390,6 @@ html.lang-anim-out .mobile-drawer.open {
   color: var(--sky-bright);
 }
 
-/* Floating Hero Notification Chips */
 .hx-chip {
   position: absolute;
   z-index: 2;
@@ -1438,7 +1444,6 @@ html.lang-anim-out .mobile-drawer.open {
 @keyframes hxfloat { to { transform: translateY(-7px); } }
 @keyframes spinBeam { to { --beam-angle: 360deg; } }
 
-/* === Edge-Faded Infinite Glass Marquee === */
 .hx-marquee {
   position: relative;
   background: rgba(6, 14, 30, 0.85);
@@ -1498,7 +1503,6 @@ html.lang-anim-out .mobile-drawer.open {
   to { transform: translate3d(-100%, 0, 0); }
 }
 
-/* === Luxury Glass Cards, Conic Border Beams & Spotlight Glow === */
 .card,
 .glass-card,
 .why-card,
@@ -1522,7 +1526,6 @@ html.lang-anim-out .mobile-drawer.open {
     box-shadow var(--t-fast);
 }
 
-/* Mouse-Tracking Radial Spotlight Layer */
 .card::after,
 .glass-card::after,
 .why-card::after,
@@ -1546,7 +1549,6 @@ html.lang-anim-out .mobile-drawer.open {
   opacity: 1;
 }
 
-/* Rotating Conic Laser Border Beam on Hover */
 :is(.card, .glass-card, .why-card, .step-card, .project-card, .nx-tile, .hx-path, .nx-stat, .nx-step):hover {
   transform: translateY(-6px);
   background:
@@ -1574,7 +1576,6 @@ html.lang-anim-out .mobile-drawer.open {
   font-size: 1.04rem;
 }
 
-/* === Services Asymmetric Bento Grid & Cinematic Image Melt === */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1623,7 +1624,6 @@ html.lang-anim-out .mobile-drawer.open {
   box-shadow: 0 10px 24px rgba(56, 189, 248, 0.42);
 }
 
-/* Cinematic Image Mask Melting Into Card */
 .card-thumb {
   position: relative;
   width: 100%;
@@ -1705,7 +1705,6 @@ html.lang-anim-out .mobile-drawer.open {
   transform: scaleX(-1) translateX(-6px);
 }
 
-/* === Why GMT Web Bento Grid & Editorial Watermark Numerals === */
 .why-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1763,7 +1762,6 @@ html.lang-anim-out .mobile-drawer.open {
   margin-block-start: 6px;
 }
 
-/* === Process Steps with Outlined Editorial Watermarks === */
 .process-track {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1844,7 +1842,6 @@ html.lang-anim-out .mobile-drawer.open {
   color: var(--text-muted);
 }
 
-/* === Detailed Services (Alternating Rows) === */
 .detail-rows {
   display: flex;
   flex-direction: column;
@@ -1932,7 +1929,6 @@ html.lang-anim-out .mobile-drawer.open {
   transform: scale(1.03);
 }
 
-/* === Marketing & Showcase Gallery === */
 .gallery-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1975,7 +1971,6 @@ html.lang-anim-out .mobile-drawer.open {
   color: var(--text);
 }
 
-/* === Portfolio Cards with Sleek Dark-Titanium Device Bezels === */
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1998,7 +1993,6 @@ html.lang-anim-out .mobile-drawer.open {
   cursor: pointer;
 }
 
-/* Titanium Browser Window Bezel Around Every Project Image */
 .project-thumb {
   position: relative;
   margin: 14px 14px 0;
@@ -2086,7 +2080,6 @@ html.lang-anim-out .mobile-drawer.open {
   font-size: 1.03rem;
 }
 
-/* === Before / After Section === */
 .hx-ba-grid {
   display: grid;
   gap: 14px;
@@ -2195,7 +2188,6 @@ html.lang-anim-out .mobile-drawer.open {
   box-shadow: 0 16px 36px -10px rgba(56, 189, 248, 0.5);
 }
 
-/* === Start From Your Situation Paths === */
 .hx-paths {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2249,7 +2241,6 @@ html.lang-anim-out .mobile-drawer.open {
   translate: 6px 0;
 }
 
-/* === Editorial Split Frames, Galleries, Stats & Steps (NX Sections) === */
 .nx-sec {
   position: relative;
   background: var(--bg);
@@ -2478,7 +2469,6 @@ html.lang-anim-out .mobile-drawer.open {
   50% { transform: translateY(-8px); }
 }
 
-/* === Interactive Scope Builder with Permanent Conic Border Beam === */
 .scope-wrap {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -2592,7 +2582,6 @@ html.lang-anim-out .mobile-drawer.open {
   flex-shrink: 0;
 }
 
-/* === FAQ Accordion === */
 .faq-list {
   display: grid;
   gap: var(--sp-2);
@@ -2670,7 +2659,6 @@ html.lang-anim-out .mobile-drawer.open {
   font-size: 1.04rem;
 }
 
-/* === CTA Banner with Conic Laser Rim === */
 .cta-banner {
   border: 1px solid transparent;
   background:
@@ -2781,7 +2769,6 @@ html.lang-anim-out .mobile-drawer.open {
   object-fit: cover;
 }
 
-/* === Page Hero (Subpages) with Aurora & Capsule Spacing === */
 .page-hero {
   position: relative;
   background-color: var(--navy);
@@ -2798,7 +2785,6 @@ html.lang-anim-out .mobile-drawer.open {
   line-height: 1.82;
 }
 
-/* === Tech Badges & Interactive Tech Inspector (About) === */
 .tech-grid {
   display: flex;
   flex-wrap: wrap;
@@ -2866,7 +2852,6 @@ html.lang-anim-out .mobile-drawer.open {
   margin: 0;
 }
 
-/* === Vision Roadmap Stepper (Vision) === */
 .roadmap-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2923,7 +2908,6 @@ html.lang-anim-out .mobile-drawer.open {
   box-shadow: var(--shadow);
 }
 
-/* === Contact Layout, Form Controls & Quick Briefs === */
 .contact-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
@@ -3106,7 +3090,6 @@ textarea.form-control {
   transform: translateY(0);
 }
 
-/* === Project Modal & Device Switcher (Work) === */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -3258,7 +3241,6 @@ textarea.form-control {
   color: var(--text-muted);
 }
 
-/* === Scroll Progress Bar & Voice Welcome Protocol Dock === */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -3392,7 +3374,6 @@ textarea.form-control {
   transform: translateY(0);
 }
 
-/* === Footer === */
 .site-footer {
   position: relative;
   background:
@@ -3455,7 +3436,6 @@ textarea.form-control {
   align-items: center;
 }
 
-/* === Scroll Reveal === */
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -3467,7 +3447,6 @@ textarea.form-control {
   transform: translateY(0);
 }
 
-/* === Responsive: Tablet & Small Desktop (<= 1023px) === */
 @media (max-width: 1023px) {
   .section {
     padding-block: var(--sp-8);
@@ -3544,7 +3523,6 @@ textarea.form-control {
   }
 }
 
-/* === Responsive: Mobile Landscape & Portrait (<= 767px) === */
 @media (max-width: 767px) {
   .container {
     padding-inline: var(--sp-2);
@@ -3704,7 +3682,6 @@ textarea.form-control {
   }
 }
 
-/* === Responsive: Extra-Small Phones (<= 479px) === */
 @media (max-width: 479px) {
   .btn {
     padding: 12px 18px;
@@ -3740,7 +3717,6 @@ textarea.form-control {
   }
 }
 
-/* === Reduced Motion Respect === */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3759,7 +3735,6 @@ textarea.form-control {
     transform: none;
   }
 }
-/* === Work Page: Slightly Compact Scale (scoped to work.html only) === */
 body[data-page-title="work.titleTag"] .section {
   padding-block: 76px;
 }
@@ -3830,7 +3805,6 @@ body[data-page-title="work.titleTag"] .gallery-shot-cap {
     min-height: 200px;
   }
 }
-/* === Floating WhatsApp & Call Buttons === */
 .float-contact {
   position: fixed;
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
